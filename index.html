@@ -234,3 +234,10 @@ function add(){document.querySelectorAll('.sm-card').forEach(function(c){if(c.qu
 add();new MutationObserver(add).observe(document.querySelector('main'),{childList:true,subtree:true});
 })();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"><style>.sm,.sm button,.sm input,.sm .sm-btn,.sm-chip,.sm-brand-name{font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif!important}</style>
+
+<style id="sm-logo-fix">.sm-brand img,.sm-splash-logo,.sm-foot img{background:transparent!important;border-radius:0!important;border:0!important;box-shadow:none!important;padding:0!important;object-fit:contain}.sm-brand img{height:46px!important;width:auto!important}.sm-splash-logo{width:min(78vw,380px)!important;height:auto!important;filter:drop-shadow(0 10px 24px rgba(245,138,7,.22))}.sm-foot img{width:auto!important;height:84px!important}.sm-trade{display:block;margin-top:6px;font-size:15px;color:#1a1a1a}.sm-trade em{font-style:normal;color:#c25f00;font-weight:700}</style>
+<script>
+(function(){var u='logo.png';document.querySelectorAll('.sm-brand img,[data-logo],.sm-foot img').forEach(function(i){i.src=u;i.removeAttribute('width');});
+var d=document.querySelector('.sm-foot div');if(d&&!document.querySelector('.sm-trade')){var t=document.createElement('span');t.className='sm-trade';t.innerHTML='<em>الاسم التجاري:</em> ماستر سليب للمراتب الجاهزة';d.appendChild(t);}
+var p=document.querySelector('.sm-splash-in p');if(p&&!document.querySelector('.sm-trade-h')){var q=document.createElement('p');q.className='sm-trade-h';q.style.cssText='font-size:15px;margin:-4px 0 10px';q.textContent='ماستر سليب للمراتب الجاهزة';p.insertAdjacentElement('afterend',q);}})();
+</script>
