@@ -229,7 +229,7 @@ document.querySelectorAll('[data-logo]').forEach(i=>i.src=document.querySelector
 </style><script>(function(){
 var b=document.querySelector('.sm-brand');
 if(b&&!b.querySelector('.sm-brand-name')){var s=document.createElement('span');s.className='sm-brand-name';s.textContent='سوبر ماتريس';b.appendChild(s)}
-var T='<div class="sm-terms"><div class="sm-term"><b>التقسيط</b><i>مكان محجوز: تفاصيل التقسيط بعد الاعتماد</i></div><div class="sm-term"><b>الشحن</b><span>توصيل سريع لحد باب البيت</span><i>مكان محجوز: تكلفة الشحن</i></div><div class="sm-term"><b>الضمان</b><span>ضمان مع كل مرتبة، وتسجله أونلاين</span><i>مكان محجوز: مدة الضمان</i></div></div>';
+var T='<div class="sm-terms"><div class="sm-term"><b>التقسيط</b><i>مكان محجوز: تفاصيل التقسيط بعد الاعتماد</i></div><div class="sm-term"><b>الشحن</b><span>شحن مجاني من خلال شركة شحن</span></div><div class="sm-term"><b>الضمان</b><span>ضمان 10 سنوات، وتسجله أونلاين</span></div></div>';
 function add(){document.querySelectorAll('.sm-card').forEach(function(c){if(c.querySelector('.sm-pr')&&!c.querySelector('.sm-terms')){var p=c.querySelector('.sm-pr');p.insertAdjacentHTML('afterend',T)}})}
 add();new MutationObserver(add).observe(document.querySelector('main'),{childList:true,subtree:true});
 })();
