@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+
+# Preview copy. Change to Allow before launch on the real domain.
+Sitemap: https://supermattress00-debug.github.io/sm-review-k7q2x9/sitemap.xml
