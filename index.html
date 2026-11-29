@@ -209,3 +209,28 @@ function obs(){document.querySelectorAll('.sm-section,.sm-card,.sm-why-i').forEa
 obs();new MutationObserver(obs).observe(document.querySelector('main'),{childList:true,subtree:true});
 document.querySelectorAll('[data-logo]').forEach(i=>i.src=document.querySelector('.sm-brand img').src);
 </script></body></html>
+<style>.sm-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);padding:6px 12px;gap:8px;flex-wrap:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.sm-brand{display:flex;align-items:center;gap:8px;flex:none}
+.sm-brand img{height:40px;width:44px}
+.sm-brand-name{font-weight:800;font-size:18px;color:#1a1a1a;white-space:nowrap}
+.sm-brand-name em{font-style:normal;color:#c25f00}
+.sm-nav nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.sm-nav nav::-webkit-scrollbar{display:none}
+.sm-nav nav a{white-space:nowrap;padding:8px 10px;min-height:40px;font-size:14px;flex:none}
+.sm-splash{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}
+.sm,.sm-section{scroll-margin-top:60px}
+.sm-section[id]{scroll-margin-top:64px}
+.sm-terms{display:flex;flex-direction:column;gap:0;margin:10px 0 6px;border:1px solid #eee3d6;border-radius:12px;background:#fff;overflow:hidden}
+.sm-term{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-top:1px solid #eee3d6}
+.sm-term:first-child{border-top:0}
+.sm-term b{color:#c25f00;font-size:14px}
+.sm-term span{color:#3a3a3a;font-size:14px}
+.sm-term i{font-style:normal;color:#7a4a00;background:#fff4e3;border:1px dashed #f0b45c;border-radius:8px;padding:1px 8px;font-size:13px;display:inline-block;margin-top:2px;width:fit-content}
+</style><script>(function(){
+var b=document.querySelector('.sm-brand');
+if(b&&!b.querySelector('.sm-brand-name')){var s=document.createElement('span');s.className='sm-brand-name';s.textContent='سوبر ماتريس';b.appendChild(s)}
+var T='<div class="sm-terms"><div class="sm-term"><b>التقسيط</b><i>مكان محجوز: تفاصيل التقسيط بعد الاعتماد</i></div><div class="sm-term"><b>الشحن</b><span>توصيل سريع لحد باب البيت</span><i>مكان محجوز: تكلفة الشحن</i></div><div class="sm-term"><b>الضمان</b><span>ضمان مع كل مرتبة، وتسجله أونلاين</span><i>مكان محجوز: مدة الضمان</i></div></div>';
+function add(){document.querySelectorAll('.sm-card').forEach(function(c){if(c.querySelector('.sm-pr')&&!c.querySelector('.sm-terms')){var p=c.querySelector('.sm-pr');p.insertAdjacentHTML('afterend',T)}})}
+add();new MutationObserver(add).observe(document.querySelector('main'),{childList:true,subtree:true});
+})();
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"><style>.sm,.sm button,.sm input,.sm .sm-btn,.sm-chip,.sm-brand-name{font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif!important}</style>
