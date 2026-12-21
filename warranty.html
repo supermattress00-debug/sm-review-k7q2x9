@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تفعيل ضمان مرتبة سوبر ماتريس</title>
-<meta name="description" content="سجّل بيانات مرتبتك ورقم فاتورتك لتفعيل ضمان 10 سنين من سوبر ماتريس.">
+<title>طلب تفعيل ضمان مرتبة سوبر ماتريس</title>
+<meta name="description" content="سجّل بيانات مرتبتك ورقم فاتورتك وابعت طلب تفعيل ضمان 10 سنين من سوبر ماتريس على واتساب.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f58a07">
 <link rel="icon" href="icon-192.png">
@@ -54,6 +54,8 @@ form{display:grid;gap:14px;margin-top:14px}
 .ok ul{margin:0 0 12px;padding-inline-start:20px;font-size:14.5px}
 .ok li{margin:6px 0}
 .ok .wa{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:12px;background:#1faa53;color:#fff;font-weight:800;font-size:16px;width:100%}
+.ok .copy{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;padding:0 18px;border:1px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.ok .copy:hover{background:var(--bg2)}
 .terms{margin:18px 0 0;font-size:13px;color:var(--mut)}
 .terms b{color:var(--ink)}
 footer{border-top:1px solid var(--line);margin-top:26px;padding:18px 16px 26px;text-align:center;color:var(--mut);font-size:13.5px}
@@ -74,16 +76,16 @@ footer .trade{display:block;margin-top:4px;font-size:13px}
 <div class="wrap">
   <section class="hero">
     <span class="pill">ضمان 10 سنين</span>
-    <h1>تفعيل ضمان مرتبتك</h1>
-    <p>امسح الكود اللي على ليبل المرتبة، وسجّل بياناتك تحت. لما تبعت الطلب، بياناتك بتوصلنا على واتساب وهنفعّل الضمان على مرتبتك.</p>
+    <h1>طلب تفعيل ضمان مرتبتك</h1>
+    <p>امسح الكود اللي على ليبل المرتبة، وسجّل بياناتك تحت. الطلب بيتسجل عندنا بعد ما تبعت الرسالة في واتساب، وبعدها بنفعّل الضمان على مرتبتك.</p>
   </section>
 
   <div class="note">
-    <b>قبل ما تبدأ:</b> خلي الفاتورة أو إيصال الشراء قدامك (رقم الفاتورة واسم التاجر اللي اشتريت منه)، ولو معاك صورة الفاتورة هتطلب منك تبعتها في واتساب بعد التسجيل.
+    <b>قبل ما تبدأ:</b> خلي الفاتورة أو إيصال الشراء قدامك (رقم الفاتورة واسم التاجر اللي اشتريت منه)، ولو معاك صورة الفاتورة هتطلب منك تبعتها في واتساب بعد ما تبعت الطلب.
   </div>
 
   <section class="card" id="formCard">
-    <h2>بيانات التفعيل</h2>
+    <h2>بيانات طلب التفعيل</h2>
     <p class="sub">الحقول اللي عليها * مطلوبة.</p>
     <form id="wform" novalidate>
       <div class="f">
@@ -171,27 +173,28 @@ footer .trade{display:block;margin-top:4px;font-size:13px}
       <div class="f">
         <label for="photo">صورة الفاتورة <span class="hint">(اختياري)</span></label>
         <input id="photo" name="photo" type="file" accept="image/*">
-        <span class="hint">اختار الصورة هنا، وبعد ما التسجيل يخلص هتطلب منك تبعتها في نفس محادثة واتساب.</span>
+        <span class="hint">اختار الصورة هنا، وبعد ما تبعت الطلب في واتساب هتطلب منك تبعتها في نفس المحادثة.</span>
       </div>
 
       <div class="err" id="err" role="alert"></div>
 
       <button class="btn" type="submit" id="send">
-        ابعت بيانات التفعيل على واتساب
+        ابعت طلب تفعيل الضمان على واتساب
       </button>
       <p class="hint" style="text-align:center;margin:0">الموقع مش بيحفظ بياناتك. الرسالة بتتفتح في واتساب وإنت اللي بتبعتها.</p>
     </form>
   </section>
 
   <section class="ok" id="done" aria-live="polite">
-    <h2><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f5057" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path d="M20 6 9 17l-5-5"/></svg>تم تسجيل طلب التفعيل</h2>
-    <p>فتحنا لك واتساب برسالة فيها كل بياناتك. اضغط <b>إرسال</b> في واتساب وهنستلم الطلب ونفعّل الضمان.</p>
+    <h2><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1f5057" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path d="M20 6 9 17l-5-5"/></svg>بياناتك جاهزة — باقي الإرسال في واتساب</h2>
+    <p>لسه مفيش حاجة وصلتنا. الرسالة اللي فيها بياناتك مفتوحة في واتساب، والضمان بيتسجل عندنا بعد ما تضغط <b>إرسال</b> فيها. لو قفلت واتساب قبل ما تبعت، مفيش حاجة بتوصلنا.</p>
     <ul>
       <li>لو معاك صورة الفاتورة: ارفقها في نفس محادثة واتساب قبل ما تبعت الرسالة.</li>
+      <li>لو واتساب مفتحش، أو قفلته قبل ما تبعت: اضغط الزرار الأخضر تحت، أو انسخ البيانات وابعتها بنفسك على <bdi>01020983644</bdi>.</li>
       <li>ضمان سوبر ماتريس 10 سنين من تاريخ الشراء، وبيغطي عيوب الصناعة.</li>
-      <li>لو واتساب مفتحش لوحده، اضغط الزرار اللي تحت.</li>
     </ul>
     <a class="wa" id="waAgain" href="https://wa.me/201020983644" target="_blank" rel="noopener">افتح واتساب بالرسالة</a>
+    <button type="button" class="copy" id="copyMsg">انسخ بيانات الطلب</button>
   </section>
 
   <p class="terms">
@@ -209,7 +212,8 @@ footer .trade{display:block;margin-top:4px;font-size:13px}
 (function(){
   var WA='201020983644';
   var $=function(s){return document.querySelector(s)};
-  var form=$('#wform'), err=$('#err'), done=$('#done'), card=$('#formCard'), again=$('#waAgain');
+  var form=$('#wform'), err=$('#err'), done=$('#done'), card=$('#formCard'), again=$('#waAgain'), copyBtn=$('#copyMsg');
+  var lastMsg='';
 
   // latest allowed purchase date = today
   var today=new Date();
@@ -261,7 +265,8 @@ footer .trade{display:block;margin-top:4px;font-size:13px}
     if(val('date')>iso){return showErr('تاريخ الشراء مينفعش يكون في المستقبل.')}
     if(val('dealer').length<2){return showErr('اكتب اسم التاجر أو الفرع.')}
 
-    var url=waUrl(buildMessage());
+    lastMsg=buildMessage();
+    var url=waUrl(lastMsg);
     again.href=url;
     window.open(url,'_blank');
     card.style.display='none';
@@ -269,8 +274,25 @@ footer .trade{display:block;margin-top:4px;font-size:13px}
     done.scrollIntoView({block:'start',behavior:'smooth'});
   });
 
+  copyBtn.addEventListener('click',function(){
+    var txt=lastMsg||buildMessage();
+    var label=copyBtn.textContent;
+    function ok(){copyBtn.textContent='تم النسخ';setTimeout(function(){copyBtn.textContent=label},2500)}
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=txt;ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.top='-1000px';
+      document.body.appendChild(ta);ta.select();
+      var okc=false;
+      try{okc=document.execCommand('copy')}catch(e){okc=false}
+      document.body.removeChild(ta);
+      if(okc){ok()}else{copyBtn.textContent='مش قادر ينسخ — ابعت على 01020983644'}
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok).catch(fallback)}else{fallback()}
+  });
+
   // expose for testing
-  window.__smWarranty={buildMessage:buildMessage,waUrl:waUrl,fmtDate:fmtDate};
+  window.__smWarranty={buildMessage:buildMessage,waUrl:waUrl,fmtDate:fmtDate,getLastMsg:function(){return lastMsg}};
 })();
 </script>
 </body>
