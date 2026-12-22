@@ -25,7 +25,7 @@ view('privacy','<h1>سياسة الخصوصية</h1><div class="sm-note">دي س
 // guarantee
 view('guarantee','<h1>الضمان وخدمة ما بعد البيع</h1><p class="sm-lead">ضمان 10 سنوات، وتسجله أونلاين.</p><p><a class="sm-btn sm-btn-main" href="#/warranty">تفعيل الضمان</a></p><div class="sm-ph">مكان محجوز: شروط الضمان (إيه اللي بيغطيه واللي ما بيغطيهوش)، وطريقة طلب الخدمة، هتتكتب بعد ما تتأكد. مفيش شروط اتأخدت من أي مكان.</div><div class="ex-acts">'+waBtn('أهلا، عندي استفسار عن الضمان','اسأل عن الضمان على واتساب')+'</div>');
 // returns
-view('returns','<h1>الاستبدال والاسترجاع</h1><div class="sm-note">دي سياسة سوبر ماتريس نفسها، مكتوبة بكلام صاحب المصنع.</div><ul class="ex-list"><li>الطلب بيتشحن عن طريق شركة شحن، وبيتسلّم لحد باب البيت.</li><li>بتعاين المرتبة بنفسك أول ما تستلمها، قبل ما تدفع.</li><li>الاسترجاع مقبول في حالة واحدة بس: عيب الصناعة.</li><li>لو مش عاجبتك المرتبة ومفيش عيب صناعة، مفيش استرجاع.</li></ul><p class="ex-small">لو عندك عيب صناعة، كلمنا على <bdi>'+PHONE+'</bdi> وقول لنا إيه المشكلة.</p><div class="ex-acts">'+waBtn('أهلا، عندي استفسار عن الاستبدال والاسترجاع','كلمنا على واتساب')+'</div>');
+view('returns','<h1>تجربة 30 يوم</h1><p>إحنا واثقين في اللي بنصنعه، فبنخليك تجرب المرتبة شهر كامل قبل ما تقرر.</p><ul class="ex-list"><li>عندك 30 يوم من يوم الاستلام تجرب المرتبة براحتك.</li><li>لو مش عاجبتك، بترجعها وتاخد فلوسك ناقص 25% من سعر المرتبة، وده فرق الاستخدام.</li><li>شرط الرجوع: المرتبة ترجع نضيفة وبالغلاف، ومن غير بقع ولا تلف.</li><li>الرجوع مرة واحدة للعميل، ومش على المقاسات الخاصة اللي بتتعمل بمقاس العميل.</li><li>التجربة على الفرع والموقع. مبيعات التجار شروطها مع التاجر.</li></ul><p class="ex-small">للرجوع كلمنا على <bdi>'+PHONE+'</bdi>.</p><div class="ex-acts">'+waBtn('أهلا، عندي استفسار عن تجربة 30 يوم','كلمنا على واتساب')+'</div>');
 // quote
 var mOpts=MODELS.map(function(m,i){return '<option value="'+i+'">'+esc(m.n)+'</option>'}).join('');
 var SIZES_=SIZES;
@@ -66,7 +66,7 @@ function renderModel(i){var m=MODELS[i],v=$('#v-model');
 function addLinks(){['models','master'].forEach(function(id){var s=document.getElementById(id);if(!s)return;$$('.sm-card',s).forEach(function(c){var h=$('h3',c);if(!h||$('.sm-more',c))return;var idx=-1;MODELS.forEach(function(m,k){if(idx<0&&m.n===h.textContent.trim()&&((id==='models')===(m.b==='سوبر ماتريس')))idx=k});if(idx<0)return;var a=document.createElement('a');a.className='sm-more';a.href='#/model/'+idx;a.textContent='صفحة الموديل';h.insertAdjacentElement('afterend',a)})})}
 // routing
 var VIEWS=['home','about','dealers','warranty','contact','privacy','guarantee','returns','quote','pick','model'];
-var TITLES={home:'سوبر ماتريس | مصنع مراتب في القليوبية',about:'من نحن | سوبر ماتريس',dealers:'للتجار والموزعين | سوبر ماتريس',warranty:'تفعيل الضمان | سوبر ماتريس',contact:'اتصل بنا | سوبر ماتريس',privacy:'سياسة الخصوصية | سوبر ماتريس',guarantee:'الضمان وخدمة ما بعد البيع | سوبر ماتريس',returns:'الاستبدال والاسترجاع | سوبر ماتريس',quote:'اطلب عرض سعر | سوبر ماتريس',pick:'اختار مرتبتك | سوبر ماتريس'};
+var TITLES={home:'سوبر ماتريس | مصنع مراتب في القليوبية',about:'من نحن | سوبر ماتريس',dealers:'للتجار والموزعين | سوبر ماتريس',warranty:'تفعيل الضمان | سوبر ماتريس',contact:'اتصل بنا | سوبر ماتريس',privacy:'سياسة الخصوصية | سوبر ماتريس',guarantee:'الضمان وخدمة ما بعد البيع | سوبر ماتريس',returns:'تجربة 30 يوم | سوبر ماتريس',quote:'اطلب عرض سعر | سوبر ماتريس',pick:'اختار مرتبتك | سوبر ماتريس'};
 function show(v){$$('.sm-page-view').forEach(function(e){e.classList.toggle('on',e.id==='v-'+v)});if(TITLES[v])document.title=TITLES[v]}
 function hashFor(v){return v==='home'?'#/':'#/'+v}
 window.go=function(v,sc){show(v);var h=hashFor(v);if(location.hash!==h&&!(v==='home'&&(location.hash===''||location.hash==='#')))history.pushState(null,'',h);if(sc){var t=document.getElementById(sc);t&&t.scrollIntoView()}else window.scrollTo(0,0)};
@@ -75,7 +75,7 @@ function route(){var h=location.hash.replace(/^#\/?/,''),m=h.match(/^model\/(\d+
  if(VIEWS.indexOf(h)>-1&&h!=='model'){show(h)}else{show('home')}window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
 // menu + footer links
-var extra=[['اختار مرتبتك','pick'],['اطلب عرض سعر','quote'],['الضمان وخدمة ما بعد البيع','guarantee'],['الاستبدال والاسترجاع','returns'],['اتصل بنا','contact'],['سياسة الخصوصية','privacy']];
+var extra=[['اختار مرتبتك','pick'],['اطلب عرض سعر','quote'],['الضمان وخدمة ما بعد البيع','guarantee'],['تجربة 30 يوم','returns'],['اتصل بنا','contact'],['سياسة الخصوصية','privacy']];
 var hp=$('.hm-p');if(hp)extra.forEach(function(x){var a=document.createElement('a');a.textContent=x[0];a.href='#/'+x[1];a.onclick=function(){$('.hm-o').classList.remove('on')};hp.appendChild(a)});
 var ft=$('.sm-foot');if(ft){var d=document.createElement('div');d.className='ex-links';d.innerHTML=extra.map(function(x){return '<a href="#/'+x[1]+'">'+x[0]+'</a>'}).join('');ft.appendChild(d);ft.style.flexWrap='wrap'}
 // home entry points
