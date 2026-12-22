@@ -88,7 +88,7 @@ window.addEventListener('scroll',function(){nav.classList.toggle('sc',window.scr
 var S=[
  {t:'مصنع سوبر ماتريس',s:'مراتب من مصنعنا في القليوبية',b:'شوف الموديلات',img:photos[0],go:'models'},
  {t:'شحن مجاني',s:'من خلال شركة شحن',b:'اطلب على واتساب',img:photos[2]||photos[1],wa:1},
- {t:'ضمان 10 سنوات',s:'وتسجله أونلاين',b:'تفعيل الضمان',img:photos[1],view:'warranty'}
+ {t:'ضمان 10 سنين على السوست',s:'وتسجله أونلاين',b:'تفعيل الضمان',img:photos[1],view:'warranty'}
 ];
 var hb=document.createElement('section');hb.className='hb';
 hb.innerHTML=S.map(function(x,i){return '<div class="hb-s'+(i?'':' on')+'"><img src="'+x.img+'" alt=""><div class="hb-t"><b>'+x.t+'</b><span>'+x.s+'</span><a data-i="'+i+'">'+x.b+'</a></div></div>'}).join('')+'<button class="hb-a p" aria-label="السابق">›</button><button class="hb-a n" aria-label="التالي">‹</button><div class="hb-d">'+S.map(function(_,i){return '<i data-d="'+i+'"'+(i?'':' class="on"')+'></i>'}).join('')+'</div>';
