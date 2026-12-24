@@ -263,6 +263,7 @@ window.open('https://wa.me/201020983644?text='+encodeURIComponent(lines.join('\n
           <li><a data-go="about" href="#/about">من نحن</a></li>
           <li><a data-go="dealers" href="#/dealers">للتجار والموزعين</a></li>
           <li><a data-go="home" data-scroll="reviews" href="#reviews">آراء العملاء</a></li>
+          <li><button type="button" class="foot-view" data-view-toggle>وضع الكمبيوتر</button></li>
         </ul>
       </div>
       <div>
@@ -289,7 +290,7 @@ window.open('https://wa.me/201020983644?text='+encodeURIComponent(lines.join('\n
     </div>
     <div class="foot-bottom">
       <span>© 2026 سوبر ماتريس · ماستر سليب للمراتب الجاهزة · سجل تجاري 34055</span>
-      <span class="rev-note">نسخة للمراجعة. غير منشورة. · <a href="admin.html">لوحة التحكم</a> · <button type="button" class="view-toggle" id="viewToggle">وضع الكمبيوتر</button></span>
+      <span class="rev-note">نسخة للمراجعة. غير منشورة. · <a href="admin.html">لوحة التحكم</a></span>
     </div>
   </div>
 </footer>
@@ -319,12 +320,13 @@ window.open('https://wa.me/201020983644?text='+encodeURIComponent(lines.join('\n
     <a data-go="dealers">للتجار</a>
     <a data-go="warranty">تفعيل الضمان</a>
     <a data-go="home" data-scroll="factory">موقع الشركة</a>
+    <button type="button" class="drawer-view" data-view-toggle>وضع الكمبيوتر</button>
   </div>
 </div>
 
 <script src="data.js?v=2"></script>
 <script src="models.js?v=1"></script>
-<script src="home.js?v=6"></script>
+<script src="home.js?v=7"></script>
 <script src="ext.js?v=3"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})})}</script>
 </div>

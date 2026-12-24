@@ -81,18 +81,22 @@
   })();
 
   /* وضع الكمبيوتر على الموبايل */
-  var vt=$('#viewToggle');
-  if(vt){
+  (function(){
+    var btns=document.querySelectorAll('[data-view-toggle]');
+    if(!btns.length)return;
     var isDesk=document.documentElement.getAttribute('data-view')==='desktop';
-    vt.textContent=isDesk?'وضع الموبايل':'وضع الكمبيوتر';
-    vt.addEventListener('click',function(){
-      try{
-        if(isDesk){localStorage.removeItem('sm-view')}
-        else{localStorage.setItem('sm-view','desktop')}
-      }catch(e){}
-      location.reload();
+    Array.prototype.forEach.call(btns,function(b){
+      b.textContent=isDesk?'وضع الموبايل':'وضع الكمبيوتر';
+      b.addEventListener('click',function(ev){
+        ev.preventDefault();
+        try{
+          if(isDesk){localStorage.removeItem('sm-view')}
+          else{localStorage.setItem('sm-view','desktop')}
+        }catch(e){}
+        location.reload();
+      });
     });
-  }
+  })();
 
   /* زر الهيرو */
   var hm=$('#heroModels');

@@ -287,8 +287,10 @@ button,input,select,textarea{font-family:inherit}
 .sm-about-list b{color:var(--ink)}
 .sm-about-close{margin:22px 0 14px;padding:14px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);border-inline-start:4px solid var(--o);color:var(--ot);font-weight:800;font-size:17px;line-height:1.6}
 
-/* ---- زرار وضع الكمبيوتر (للموبايل بس) ---- */
-.view-toggle{display:inline-flex;align-items:center;gap:4px;background:transparent;border:1px solid rgba(255,255,255,.32);color:#e8dfd2;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;margin-inline-start:6px;vertical-align:middle}
-.view-toggle:hover{border-color:#ffc271;color:#ffc271}
-@media (min-width:760px){.view-toggle{display:none}}
-html[data-view="desktop"] .view-toggle{display:inline-flex}
+/* ---- وضع الكمبيوتر (زرار في القائمة وفي الفوتر) ---- */
+.drawer-view{margin-top:12px;padding:12px 8px;border:1px dashed #e8d6bc;border-radius:12px;background:#fff8ee;color:var(--ot);font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;text-align:start}
+.drawer-view:hover{background:#fff1dd}
+.foot-view{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:start}
+.foot-view:hover{color:#ffc271}
+@media (min-width:760px){.drawer-view{display:none}}
+html[data-view="desktop"] .drawer-view{display:block}
