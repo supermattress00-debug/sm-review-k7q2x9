@@ -24,7 +24,7 @@ button,input,select,textarea{font-family:inherit}
 /* ---- الهيدر ---- */
 .sm-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
 .sm-nav.sc{box-shadow:0 4px 18px rgba(0,0,0,.08)}
-.nav-top{display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:1120px;margin:0 auto}
+.nav-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;max-width:1120px;margin:0 auto}
 .sm-brand{display:flex;align-items:center;gap:8px;flex:none;cursor:pointer}
 .sm-brand img{height:40px;width:auto;object-fit:contain}
 .sm-brand span{font-weight:800;font-size:17px;white-space:nowrap;color:var(--ink)}
@@ -33,10 +33,10 @@ button,input,select,textarea{font-family:inherit}
 .nav-ico{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg2);color:var(--ot);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:transform .15s,background .2s}
 .nav-ico:active{transform:scale(.92)}
 .nav-ico.wa{background:#e9f9ee;color:var(--green)}
-.nav-search{flex-basis:100%;order:5;position:relative;padding:0 12px 8px;max-width:1120px;margin:0 auto}
+.nav-search{flex:1 1 100%;order:5;position:relative}
 .nav-search input{width:100%;height:42px;border-radius:999px;border:1.5px solid #e6d3bb;background:#fff;padding:0 42px 0 16px;font-size:14.5px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
 .nav-search input:focus{outline:0;border-color:var(--o);box-shadow:0 0 0 3px rgba(245,138,7,.16)}
-.nav-search svg{position:absolute;right:26px;top:11px;color:var(--ot);pointer-events:none}
+.nav-search svg{position:absolute;right:14px;top:11px;color:var(--ot);pointer-events:none}
 .nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 12px 6px;max-width:1120px;margin:0 auto;border-top:1px solid #f6efe6}
 .nav-links::-webkit-scrollbar{display:none}
 .nav-links a{flex:none;padding:9px 10px;font-size:13.5px;font-weight:600;color:var(--mut);white-space:nowrap;cursor:pointer}
@@ -61,6 +61,10 @@ button,input,select,textarea{font-family:inherit}
 .btn-ghost{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.82);color:#fff}
 .btn-line{border-color:#d9cdbd;color:var(--ink);background:#fff}
 @media (min-width:760px){
+  .nav-sp{display:none}
+  .nav-search{order:0;flex:1 1 auto;max-width:440px;margin-inline-start:14px}
+  .nav-search input{height:40px}
+  .nav-search svg{top:10px}
   .hero-in .pad{padding:52px 44px 46px}
   .hero h1{font-size:48px}
   .hero p{font-size:16.5px;max-width:44ch}
