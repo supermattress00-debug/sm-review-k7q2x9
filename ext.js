@@ -83,3 +83,262 @@ var tw=$('.ht-w');if(tw){var e=document.createElement('div');e.className='ex-act
 addLinks();new MutationObserver(addLinks).observe(main,{childList:true,subtree:true});
 route();
 })();
+
+/* ============================================================
+   شرايط المقاسات (مفرد / مزدوج / كينج / سوبر كينج)
+   وفلاتر الموديلات (العرض، الطول، الارتفاع، السعر)
+   ============================================================ */
+(function(){
+  if(typeof SM_DATA==='undefined'||!SM_DATA.groups)return;
+  function boot(){
+    var catS=document.getElementById('cat-super'),catM=document.getElementById('cat-master');
+    if(!catS||!catM||!catS.parentNode)return;
+    if(document.getElementById('fxWrap'))return;
+    var SIZES=(SM_DATA.sizes||[]).slice();
+    var LENS=[190,195,200];
+    var LINE={},HEIGHTS=[],P0=null,P1=null;
+    ['super','master'].forEach(function(k){
+      (SM_DATA.groups[k]||[]).forEach(function(g){
+        (g.lines||[]).forEach(function(l){
+          LINE[l.name]=l;
+          (l.variants||[]).forEach(function(v){
+            if(HEIGHTS.indexOf(v.h)<0)HEIGHTS.push(v.h);
+            (v.p||[]).forEach(function(p){
+              if(typeof p!=='number')return;
+              if(P0===null||p<P0)P0=p;
+              if(P1===null||p>P1)P1=p;
+            });
+          });
+        });
+      });
+    });
+    if(P0===null||P0>=P1)return;
+    HEIGHTS.sort(function(a,b){return a-b});
+    var BANDS=[
+      {t:'مفرد',w:[100,120]},
+      {t:'مزدوج',w:[140,150,160]},
+      {t:'كينج',w:[170,180]},
+      {t:'سوبر كينج',w:[190,200]}
+    ];
+    var S={ws:null,h:null,len:null,lo:P0,hi:P1};
+    var fmtn=function(n){return Number(n).toLocaleString('en-US')};
+    var clamp=function(v){v=Math.round(v/100)*100;if(v<P0)v=P0;if(v>P1)v=P1;return v};
+
+    var css=''
+    +'.sm-fx{max-width:1100px;margin:0 auto;padding:0}'
+    +'.sm-fx-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:8px 20px 2px}'
+    +'.sm-fx-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;flex:1 1 100%;min-width:0;scrollbar-width:none}'
+    +'.sm-fx-chips::-webkit-scrollbar{display:none}'
+    +'.fx-chip{flex:none;min-height:46px;padding:5px 14px;border-radius:14px;border:1.5px solid #e6d3bb;background:#fff;color:var(--ink);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:background .2s,border-color .2s}'
+    +'.fx-chip small{font-size:11.5px;font-weight:700;color:var(--mut);margin-top:2px}'
+    +'.fx-chip.on{background:var(--o);border-color:var(--o);color:#111}'
+    +'.fx-chip.on small{color:#4a3108}'
+    +'.fx-toggle{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #e6d3bb;background:#fff6ec;color:var(--ot);font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:6px}'
+    +'.fx-badge{min-width:20px;height:20px;border-radius:999px;background:var(--o);color:#111;font-size:12px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 5px}'
+    +'.fx-badge.on{display:inline-flex}'
+    +'.sm-fx-body{display:block}'
+    +'.sm-fx-main{min-width:0}'
+    +'.sm-fx-side{display:none;background:#fff;border:1px solid #eee3d6;border-radius:16px;padding:14px;margin:4px 20px 4px;scroll-margin-top:130px}'
+    +'.sm-fx-side.open{display:block}'
+    +'.fx-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}'
+    +'.fx-h b{font-size:16px}'
+    +'.fx-clear{border:0;background:none;color:var(--ot);font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;text-decoration:underline;padding:6px 2px}'
+    +'.fx-g{padding:10px 0 6px;border-top:1px solid #f0e6d9}'
+    +'.fx-g:first-of-type{border-top:0}'
+    +'.fx-l{margin:0 0 6px;font-size:13.5px;font-weight:800;color:var(--ink)}'
+    +'.fx-w{display:flex;flex-wrap:wrap;gap:6px}'
+    +'.fx-b{min-height:38px;min-width:44px;padding:0 10px;border-radius:10px;border:1px solid #d9cdbd;background:#fff;color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}'
+    +'.fx-b.on{background:var(--o);border-color:var(--o);color:#111}'
+    +'.fx-note{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--mut)}'
+    +'.fx-price label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:8px 0 2px}'
+    +'.fx-price bdi{color:var(--ot);font-weight:800}'
+    +'.fx-price input{width:100%;accent-color:#f58a07;height:30px}'
+    +'.fx-sum{margin:10px 20px 0;font-size:13.5px;color:var(--mut);line-height:1.6}'
+    +'.fx-sum b{color:var(--ink)}'
+    +'.fx-empty{display:none;background:#fff6ec;border:1px solid #eee3d6;border-inline-start:4px solid #f58a07;border-radius:12px;padding:12px 14px;margin:10px 20px 0;font-size:14px;line-height:1.7}'
+    +'.fx-empty.on{display:block}'
+    +'.fx-empty a{color:var(--ot);font-weight:800;text-decoration:underline}'
+    +'.fx-off{display:none!important}'
+    +'@media (min-width:900px){'
+    +'.sm-fx-bar{padding:8px 32px 2px}'
+    +'.sm-fx-body{display:flex;gap:20px;align-items:flex-start}'
+    +'.sm-fx-main{flex:1 1 auto;order:0}'
+    +'.sm-fx-side{display:block!important;order:1;flex:0 0 226px;position:sticky;top:118px;margin:0;scroll-margin-top:130px}'
+    +'.fx-toggle{display:none}'
+    +'.sm-fx-side .sm-fx-side-in{display:block}'
+    +'}';
+    var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+    var wrap=document.createElement('div');wrap.className='sm-fx';wrap.id='fxWrap';
+    var chips=BANDS.map(function(b,i){
+      return '<button type="button" class="fx-chip" data-band="'+i+'" aria-pressed="false"><span>'+b.t+'</span><small>'+b.w[0]+'–'+b.w[b.w.length-1]+'</small></button>';
+    }).join('');
+    var wBtns='<button type="button" class="fx-b" data-w="all">الكل</button>'+SIZES.map(function(z){
+      return '<button type="button" class="fx-b" data-wv="'+z+'">'+z+'</button>';
+    }).join('');
+    var lBtns='<button type="button" class="fx-b" data-l="all">الكل</button>'+LENS.map(function(z){
+      return '<button type="button" class="fx-b" data-l="'+z+'">'+z+'</button>';
+    }).join('');
+    var hBtns='<button type="button" class="fx-b" data-h="all">الكل</button>'+HEIGHTS.map(function(z){
+      return '<button type="button" class="fx-b" data-h="'+z+'">'+z+'</button>';
+    }).join('');
+    wrap.innerHTML=''
+      +'<div class="sm-fx-bar">'
+      +'<div class="sm-fx-chips" role="group" aria-label="مقاس المرتبة">'+chips+'</div>'
+      +'<button type="button" class="fx-toggle" id="fxToggle" aria-expanded="false" aria-controls="fxSide">الفلاتر <span class="fx-badge" id="fxBadge">0</span></button>'
+      +'</div>'
+      +'<div class="sm-fx-body">'
+      +'<aside class="sm-fx-side" id="fxSide">'
+      +'<div class="sm-fx-side-in">'
+      +'<div class="fx-h"><b>الفلاتر</b><button type="button" class="fx-clear" id="fxClear">مسح الفلاتر</button></div>'
+      +'<div class="fx-g"><p class="fx-l">العرض (سم)</p><div class="fx-w" id="fxW">'+wBtns+'</div></div>'
+      +'<div class="fx-g"><p class="fx-l">الطول (سم)</p><div class="fx-w" id="fxL">'+lBtns+'</div><p class="fx-note">كل الموديلات بتتعمل بطول 190 و195 و200 سم، والسعر ما بيتغيرش بالطول.</p></div>'
+      +'<div class="fx-g"><p class="fx-l">الارتفاع (سم)</p><div class="fx-w" id="fxH">'+hBtns+'</div></div>'
+      +'<div class="fx-g"><p class="fx-l">السعر — بيبدأ من</p><div class="fx-price">'
+      +'<label>من <bdi id="fxLoV">'+fmtn(P0)+'</bdi> جنيه<input type="range" id="fxLo" min="'+P0+'" max="'+P1+'" step="100" value="'+P0+'"></label>'
+      +'<label>لحد <bdi id="fxHiV">'+fmtn(P1)+'</bdi> جنيه<input type="range" id="fxHi" min="'+P0+'" max="'+P1+'" step="100" value="'+P1+'"></label>'
+      +'</div></div>'
+      +'<p class="fx-note">السعر اللي بيتفلتر عليه هو أقل سعر للموديل بالمقاس اللي مختاره.</p>'
+      +'</div>'
+      +'</aside>'
+      +'<div class="sm-fx-main" id="fxMain">'
+      +'<p class="fx-sum" id="fxSum"></p>'
+      +'<div class="fx-empty" id="fxEmpty">مفيش موديل بالمواصفات دي. جرّب فلتر تاني، أو <a href="https://wa.me/201020983644" target="_blank" rel="noopener">اسألنا على واتساب</a> وإحنا نرشحلك.</div>'
+      +'</div>'
+      +'</div>';
+    catS.parentNode.insertBefore(wrap,catS);
+    var main=document.getElementById('fxMain');
+    main.appendChild(catS);main.appendChild(catM);
+    // الأقسام اللي اتغير مكانها بتحتاج تتشاف من جديد عشان تظهر (.rv -> .in)
+    if('IntersectionObserver' in window){
+      var io2=new IntersectionObserver(function(es){
+        es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}})
+      },{threshold:0.02});
+      main.querySelectorAll('.rv').forEach(function(e){io2.observe(e)});
+    }else{
+      main.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
+    }
+    var sum=document.getElementById('fxSum'),empty=document.getElementById('fxEmpty');
+    var side=document.getElementById('fxSide'),tog=document.getElementById('fxToggle'),badge=document.getElementById('fxBadge');
+    var cards=[].slice.call(main.querySelectorAll('.sm-card')).map(function(el){
+      var h=el.querySelector('h3');
+      var name=h?h.textContent.trim():'';
+      return {el:el,line:LINE[name]||null};
+    });
+    if(!cards.length)return;
+
+    function priceFor(line){
+      if(!line||!line.variants||!line.variants.length)return null;
+      var idx=[];
+      if(S.ws){S.ws.forEach(function(w){var i=SIZES.indexOf(w);if(i>-1)idx.push(i)})}else{SIZES.forEach(function(z,i){idx.push(i)})}
+      var best=null;
+      line.variants.forEach(function(v){
+        if(S.h&&v.h!==S.h)return;
+        idx.forEach(function(i){
+          var p=(v.p||[])[i];
+          if(typeof p==='number'&&(best===null||p<best))best=p;
+        });
+      });
+      return best;
+    }
+    function hasHeight(line){
+      if(!S.h)return true;
+      return !!(line&&line.variants&&line.variants.some(function(v){return v.h===S.h}));
+    }
+    function bandOn(i){
+      if(!S.ws)return false;
+      var b=BANDS[i].w;
+      if(S.ws.length!==b.length)return false;
+      return b.every(function(w){return S.ws.indexOf(w)>-1});
+    }
+    function paint(){
+      [].slice.call(wrap.querySelectorAll('.fx-chip')).forEach(function(c){
+        var on=bandOn(+c.dataset.band);
+        c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');
+      });
+      [].slice.call(wrap.querySelectorAll('#fxW .fx-b')).forEach(function(b){
+        var v=b.dataset.wv;
+        b.classList.toggle('on',v===undefined?(!S.ws):(!!S.ws&&S.ws.indexOf(+v)>-1));
+      });
+      [].slice.call(wrap.querySelectorAll('#fxL .fx-b')).forEach(function(b){
+        b.classList.toggle('on',b.dataset.l==='all'?(!S.len):(+b.dataset.l===S.len));
+      });
+      [].slice.call(wrap.querySelectorAll('#fxH .fx-b')).forEach(function(b){
+        b.classList.toggle('on',b.dataset.h==='all'?(!S.h):(+b.dataset.h===S.h));
+      });
+      document.getElementById('fxLo').value=S.lo;document.getElementById('fxHi').value=S.hi;
+      document.getElementById('fxLoV').textContent=fmtn(S.lo);
+      document.getElementById('fxHiV').textContent=fmtn(S.hi);
+      var n=0;
+      if(S.ws)n++;if(S.len)n++;if(S.h)n++;if(S.lo>P0||S.hi<P1)n++;
+      badge.textContent=n;badge.classList.toggle('on',n>0);
+    }
+    function apply(){
+      var wIdx=(S.ws&&S.ws.length)?SIZES.indexOf(S.ws[0]):null;
+      cards.forEach(function(o){
+        var ok=hasHeight(o.line);
+        if(ok){
+          var p=priceFor(o.line);
+          ok=(p!==null&&p>=S.lo&&p<=S.hi);
+        }
+        o.el.classList.toggle('fx-off',!ok);
+        var btn=o.el.querySelector('[data-w="'+(wIdx===null?0:wIdx)+'"]');
+        if(btn&&!btn.classList.contains('is-on'))btn.click();
+      });
+      var shown=cards.filter(function(o){return !o.el.classList.contains('fx-off')}).length;
+      main.querySelectorAll('.sm-lines').forEach(function(l){
+        var any=[].slice.call(l.children).some(function(c){return !c.classList.contains('fx-off')});
+        l.classList.toggle('fx-off',!any);
+        var p=l.previousElementSibling;
+        if(p&&p.classList&&p.classList.contains('sm-gt'))p.classList.toggle('fx-off',!any);
+      });
+      var total=cards.length;
+      var head='<b>الموديلات المطابقة: <bdi>'+shown+'</bdi> من <bdi>'+total+'</bdi></b>';
+      var extra='';
+      if(S.ws){
+        var lbl=S.ws.length===1?('عرض <bdi>'+S.ws[0]+'</bdi> سم'):('عرض <bdi>'+S.ws[0]+'</bdi> لحد <bdi>'+S.ws[S.ws.length-1]+'</bdi> سم');
+        extra=' · السعر المعروض لكل موديل بقى على '+lbl;
+      }
+      if(S.h)extra+=' · ارتفاع <bdi>'+S.h+'</bdi> سم';
+      sum.innerHTML=head+extra+'<br><span>كل الموديلات بتتعمل بكل العروض من <bdi>'+SIZES[0]+'</bdi> لـ<bdi>'+SIZES[SIZES.length-1]+'</bdi> سم، فاختيار العرض بيغيّر السعر المعروض مش عدد الموديلات.</span>';
+      empty.classList.toggle('on',shown===0);
+      paint();
+    }
+    wrap.addEventListener('click',function(e){
+      var t=e.target.closest?e.target.closest('button'):null;
+      if(!t)return;
+      if(t.classList.contains('fx-chip')){
+        var i=+t.dataset.band;
+        S.ws=bandOn(i)?null:BANDS[i].w.slice();
+        apply();return;
+      }
+      if(t.dataset.wv!==undefined){
+        var w=+t.dataset.wv;
+        S.ws=(S.ws&&S.ws.length===1&&S.ws[0]===w)?null:[w];
+        apply();return;
+      }
+      if(t.dataset.w==='all'){S.ws=null;apply();return}
+      if(t.dataset.l!==undefined){S.len=(t.dataset.l==='all'||S.len===+t.dataset.l)?null:+t.dataset.l;apply();return}
+      if(t.dataset.h!==undefined){S.h=(t.dataset.h==='all'||S.h===+t.dataset.h)?null:+t.dataset.h;apply();return}
+      if(t.id==='fxClear'){S.ws=null;S.len=null;S.h=null;S.lo=P0;S.hi=P1;apply();return}
+      if(t.id==='fxToggle'){
+        var open=side.classList.toggle('open');
+        t.setAttribute('aria-expanded',open?'true':'false');
+        if(open)setTimeout(function(){side.scrollIntoView({block:'start',behavior:'smooth'})},60);
+        return;
+      }
+    });
+    document.getElementById('fxLo').addEventListener('input',function(){
+      S.lo=clamp(+this.value);
+      if(S.lo>S.hi)S.hi=S.lo;
+      apply();
+    });
+    document.getElementById('fxHi').addEventListener('input',function(){
+      S.hi=clamp(+this.value);
+      if(S.hi<S.lo)S.lo=S.hi;
+      apply();
+    });
+    apply();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
