@@ -1,5 +1,5 @@
 // Bump VERSION on every site change. Old caches are deleted on activate.
-const VERSION = 'sm-v6';
+const VERSION = 'sm-v7';
 const CACHE = 'sm-cache-' + VERSION;
 const CORE = ['./', 'index.html', 'site.css', 'data.js', 'models.js', 'home.js', 'ext.js', '2-logo.png', 'photo-mattress.jpg', 'photo-fabric.jpg', 'photo-delivery.jpg', 'icon-192.png', 'manifest.webmanifest'];
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سوبر ماتريس</title><body style="font-family:sans-serif;text-align:center;padding:48px 20px;color:#222"><h2>مفيش اتصال بالإنترنت</h2><p>افتح الموقع تاني لما النت يرجع.</p><p style="direction:ltr">01020983644</p></body></html>';

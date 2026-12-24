@@ -70,6 +70,30 @@
     });
   }
 
+  /* الأزرار العائمة بتختفي عند الفوتر عشان متغطيش آخر سطور */
+  (function(){
+    var fl=document.querySelector('.float'), ft=document.querySelector('.sm-foot')||document.querySelector('footer');
+    if(fl&&ft&&'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){fl.classList.toggle('is-hidden',e.isIntersecting)});
+      },{rootMargin:'0px 0px -30px 0px'}).observe(ft);
+    }
+  })();
+
+  /* وضع الكمبيوتر على الموبايل */
+  var vt=$('#viewToggle');
+  if(vt){
+    var isDesk=document.documentElement.getAttribute('data-view')==='desktop';
+    vt.textContent=isDesk?'وضع الموبايل':'وضع الكمبيوتر';
+    vt.addEventListener('click',function(){
+      try{
+        if(isDesk){localStorage.removeItem('sm-view')}
+        else{localStorage.setItem('sm-view','desktop')}
+      }catch(e){}
+      location.reload();
+    });
+  }
+
   /* زر الهيرو */
   var hm=$('#heroModels');
   if(hm)hm.addEventListener('click',function(e){e.preventDefault();goTo('home','models');setActive('models')});

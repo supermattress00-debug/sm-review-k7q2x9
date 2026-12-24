@@ -42,7 +42,7 @@
       +'<div class="card-body">'
       +'<h3><a href="#/model/'+idx+'">'+line.name+'</a></h3>'
       +'<p class="card-sub">'+hLabel(line)+' · عرض '+SIZES[0]+'–'+SIZES[SIZES.length-1]+' سم</p>'
-      +'<div class="card-price"><strong data-price></strong><span data-unit></span></div>'
+      +'<div class="card-price"></div>'
       +'<a class="btn btn-wa" data-wa target="_blank" rel="noopener" href="'+waLink(line.name)+'">اطلب واتساب</a>'
       +'<a class="card-link sm-more" href="#/model/'+idx+'">اختار المقاس والطول</a>'
       +'</div>';
@@ -52,10 +52,11 @@
   }
   function paintOne(c){
     var p=priceAt(c.line,CURW);
-    var strong=c.el.querySelector('[data-price]'),unit=c.el.querySelector('[data-unit]');
-    if(p===null){strong.textContent='—';unit.textContent='';return}
-    strong.textContent=fmt(p);
-    unit.innerHTML=CURW?('جنيه · عرض <bdi>'+CURW+'</bdi> سم'):'جنيه · يبدأ من';
+    var box=c.el.querySelector('.card-price');
+    if(p===null){box.innerHTML='<strong>—</strong>';return}
+    box.innerHTML=CURW
+      ?('<strong><bdi>'+fmt(p)+'</bdi></strong><span>جنيه · عرض <bdi>'+CURW+'</bdi> سم</span>')
+      :('<span>يبدأ من</span><strong><bdi>'+fmt(p)+'</bdi></strong><span>جنيه</span>');
     var wa=c.el.querySelector('[data-wa]');
     if(wa)wa.href=waLink(c.name);
   }

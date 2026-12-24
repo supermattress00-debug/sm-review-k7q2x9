@@ -102,12 +102,12 @@ button,input,select,textarea{font-family:inherit}
 .card-body{padding:9px 10px 11px;display:flex;flex-direction:column;gap:3px;flex:1}
 .card-body h3{margin:0;font-size:16px;font-weight:800;line-height:1.35}
 .card-sub{margin:0;font-size:12px;color:var(--mut);line-height:1.5;min-height:34px}
-.card-price{margin:4px 0 2px;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.card-price{margin:4px 0 6px;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
 .card-price strong{font-size:20px;font-weight:800;color:var(--ot);line-height:1.2}
 .card-price span{font-size:12px;color:var(--mut)}
 .card-price .w-lbl{font-size:11.5px;color:var(--t);font-weight:700}
 .card .btn-wa{width:100%;min-height:40px;font-size:13px;border-radius:11px;margin-top:auto;padding:0 8px;white-space:nowrap}
-.card-link{font-size:11px;font-weight:700;color:var(--ot);text-decoration:underline;margin-top:2px;align-self:flex-start;white-space:nowrap}
+.card-link{font-size:11px;font-weight:700;color:var(--ot);text-decoration:underline;margin-top:4px;line-height:1.5;align-self:flex-start;white-space:nowrap}
 .card.sm-off{display:none}
 
 /* ---- بلوك القصة (شاشة واحدة) ---- */
@@ -196,7 +196,8 @@ button,input,select,textarea{font-family:inherit}
 .bottom-bar a.on{color:var(--ot)}
 .bottom-bar a.on::before{content:"";position:absolute;top:0;width:26px;height:3px;border-radius:0 0 3px 3px;background:var(--o)}
 @media (min-width:760px){.bottom-bar{display:none}.sm{padding-bottom:0}.float{bottom:20px}}
-.float{position:fixed;inset-inline-end:12px;bottom:84px;display:flex;flex-direction:column;gap:10px;z-index:40}
+.float{position:fixed;inset-inline-end:12px;bottom:84px;display:flex;flex-direction:column;gap:10px;z-index:40;transition:opacity .25s,transform .25s}
+.float.is-hidden{opacity:0;pointer-events:none;transform:translateY(12px)}
 .fl{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .fl-wa{background:var(--green)}.fl-call{background:var(--o);color:#17130e}
 .drawer{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.42);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
@@ -282,3 +283,9 @@ button,input,select,textarea{font-family:inherit}
 .sm-about-list{margin:0 0 18px;padding-inline-start:22px;display:grid;gap:10px;line-height:1.85}
 .sm-about-list b{color:var(--ink)}
 .sm-about-close{margin:22px 0 14px;padding:14px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);border-inline-start:4px solid var(--o);color:var(--ot);font-weight:800;font-size:17px;line-height:1.6}
+
+/* ---- زرار وضع الكمبيوتر (للموبايل بس) ---- */
+.view-toggle{display:inline-flex;align-items:center;gap:4px;background:transparent;border:1px solid rgba(255,255,255,.32);color:#e8dfd2;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;margin-inline-start:6px;vertical-align:middle}
+.view-toggle:hover{border-color:#ffc271;color:#ffc271}
+@media (min-width:760px){.view-toggle{display:none}}
+html[data-view="desktop"] .view-toggle{display:inline-flex}
