@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f58a07">
+<title>لوحة التحكم | سوبر ماتريس</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ot:#f58a07;--ot2:#c25f00;--ink:#1b1b1b;--mut:#6b6b6b;--ln:#eee3d6;--bg:#fdfaf6;--ok:#16a34a;--er:#dc2626}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:Cairo,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;padding-bottom:96px}
+bdi{unicode-bidi:isolate}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid var(--ln);padding:10px 14px}
+.top .t1{font-weight:800;font-size:16px;line-height:1.2}
+.top .t1 small{display:block;font-weight:600;color:var(--mut);font-size:11px}
+.top .sp{flex:1}
+.chip{border:1px solid var(--ln);background:#fff7ec;color:var(--ot2);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.chip.on{background:#eafaf0;border-color:#bfe9cd;color:#137a3a}
+.tabs{display:flex;gap:6px;padding:10px 12px;overflow-x:auto;position:sticky;top:57px;z-index:19;background:var(--bg);border-bottom:1px solid var(--ln)}
+.tabs button{flex:none;border:1px solid var(--ln);background:#fff;color:var(--mut);border-radius:999px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--ot);border-color:var(--ot);color:#fff}
+main{padding:12px}
+.lead{background:#fff8ef;border:1px solid #f6dcb8;border-radius:12px;padding:10px 12px;font-size:13px;color:#7a4a00;line-height:1.6;margin:0 0 12px}
+h2.brand{margin:18px 0 8px;font-size:17px}
+h2.brand:first-child{margin-top:4px}
+.grp{background:#fff;border:1px solid var(--ln);border-radius:14px;margin:0 0 12px;overflow:hidden}
+.grp>h3{margin:0;padding:11px 14px;font-size:14px;background:#fffaf3;border-bottom:1px solid var(--ln);color:#8a4a00}
+.m{padding:12px 14px;border-bottom:1px solid #f4ece1}
+.m:last-child{border-bottom:0}
+.m-h{display:flex;align-items:center;gap:8px}
+.m-name{flex:1;min-width:0;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);border:1px solid var(--ln);background:#fff;border-radius:10px;padding:9px 11px}
+.m-name:focus{outline:0;border-color:var(--ot);box-shadow:0 0 0 3px rgba(245,138,7,.15)}
+.m-del{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid #f3d3d3;background:#fff5f5;color:#c33;font-size:16px;cursor:pointer}
+.hs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.hs .lb{font-size:12px;color:var(--mut);align-self:center;margin-inline-end:2px}
+.hs button{border:1px solid var(--ln);background:#fff;border-radius:999px;padding:7px 12px;font-family:inherit;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer}
+.hs button.on{background:#fff1dd;border-color:var(--ot);color:var(--ot2)}
+.hs button.add{border-style:dashed;color:var(--ot2)}
+.pg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px}
+.pg label{display:block;background:#fbf8f3;border:1px solid var(--ln);border-radius:10px;padding:6px 6px 4px}
+.pg label span{display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
+.pg input{width:100%;border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);padding:2px 0;text-align:center;direction:ltr}
+.pg input:focus{outline:0;color:var(--ot2)}
+.pg input.bad{color:var(--er)}
+.sum{margin-top:8px;font-size:12px;color:var(--mut)}
+.sum b{color:var(--ink)}
+.addm{display:block;width:100%;border:0;border-top:1px dashed var(--ln);background:#fffdf9;color:var(--ot2);font-family:inherit;font-size:13px;font-weight:700;padding:11px;cursor:pointer}
+.ph{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:12px}
+.ph-t{font-weight:700;font-size:14px;margin-bottom:8px}
+.ph-t small{display:block;font-weight:600;color:var(--mut);font-size:11px;margin-top:2px}
+.ph img{display:block;width:100%;height:170px;object-fit:cover;border-radius:10px;background:#f2eee8}
+.ph .row{display:flex;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ln);background:#fff7ec;color:var(--ot2);border-radius:10px;padding:10px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.main{background:var(--ot);border-color:var(--ot);color:#fff}
+.btn.grey{background:#fff;color:var(--mut)}
+.btn.wide{width:100%}
+.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:14px}
+.card p{margin:0 0 10px;font-size:13px;color:var(--mut);line-height:1.7}
+.savebar{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;align-items:center;gap:10px;background:#fff;border-top:1px solid var(--ln);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.savebar .st{flex:1;font-size:12px;color:var(--mut);line-height:1.4}
+.savebar .st b{display:block;color:var(--ink);font-size:13px}
+.savebar .st.dirty b{color:var(--ot2)}
+.savebar button{border:0;border-radius:12px;background:var(--ot);color:#fff;font-family:inherit;font-weight:800;font-size:15px;padding:13px 20px;cursor:pointer;min-width:132px}
+.savebar button[disabled]{opacity:.5}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,12,4,.45);display:none;align-items:flex-end}
+.modal.on{display:flex}
+.sheet{background:#fff;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));width:100%;max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 6px;font-size:17px}
+.sheet ol{margin:10px 0 14px;padding-inline-start:20px;font-size:13px;line-height:1.9;color:#333}
+.sheet ol b{color:var(--ot2)}
+.sheet input{width:100%;font-family:ui-monospace,monospace;font-size:13px;direction:ltr;border:1px solid var(--ln);border-radius:10px;padding:12px;background:#fbf8f3}
+.sheet .row{display:flex;gap:8px;margin-top:12px}
+.sheet .row .btn{flex:1}
+.okbox{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;border-radius:12px;padding:12px;font-size:13px;line-height:1.8;margin-bottom:12px;display:none}
+.okbox.on{display:block}
+.toast{position:fixed;inset-inline:12px;bottom:88px;z-index:60;background:#1b1b1b;color:#fff;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;max-width:520px;margin:auto}
+.toast.on{opacity:1;transform:none}
+.toast.err{background:#7f1d1d}
+.toast.warn{background:#7c2d12}
+.toast.ok{background:#14532d}
+.foot{text-align:center;font-size:11px;color:#9a9a9a;padding:14px 0 4px}
+.foot a{color:#9a9a9a}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="t1">لوحة التحكم<small>سوبر ماتريس · تعديل الموقع</small></div>
+  <div class="sp"></div>
+  <a class="chip" href="./" target="_blank" rel="noopener">افتح الموقع</a>
+  <button class="chip" id="btnKey">المفتاح</button>
+</header>
+
+<nav class="tabs">
+  <button data-tab="models" class="on">الموديلات والأسعار</button>
+  <button data-tab="photos">الصور</button>
+  <button data-tab="more">إعدادات</button>
+</nav>
+
+<main>
+  <div id="draftBar" class="lead" style="display:none;background:#fff1dd;border-color:#f0c78a;color:#7a4a00">
+    فيه تعديلات عملتها قبل كده ولسه ما اتحفظتش.
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn main" id="draftRestore" style="flex:1">رجّع التعديلات</button>
+      <button class="btn grey" id="draftDrop" style="flex:1">امسحها</button>
+    </div>
+  </div>
+  <div id="loadErr" class="lead" style="display:none;background:#fff5f5;border-color:#f3d3d3;color:#7f1d1d"></div>
+
+  <section id="t-models">
+    <p class="lead">عدّل الاسم أو الارتفاع أو السعر، وبعدين اضغط <b>احفظ ونشر</b> في تحت. التعديل بيظهر على الموقع بعد دقيقة تقريبًا.</p>
+    <div id="models"></div>
+  </section>
+
+  <section id="t-photos" hidden>
+    <p class="lead">غيّر صورة الموقع من موبايلك. الصورة بتتصغّر لوحدها عشان الموقع يفضل سريع.</p>
+    <div id="photos"></div>
+  </section>
+
+  <section id="t-more" hidden>
+    <div class="okbox" id="okbox"></div>
+    <div class="card">
+      <h3>المفتاح</h3>
+      <p>المفتاح اللي بيخلي اللوحة تحفظ على موقعك. لو غيّرته أو انتهت صلاحيته، اضغط هنا.</p>
+      <button class="btn" id="btnKey2">غيّر المفتاح</button>
+    </div>
+    <div class="card">
+      <h3>رجّع آخر نسخة</h3>
+      <p>لو حفظت غلط، تقدر ترجع للأسعار اللي كانت قبل آخر حفظ.</p>
+      <button class="btn grey" id="btnUndo">رجّع النسخة السابقة</button>
+    </div>
+    <div class="card">
+      <h3>معلومات</h3>
+      <p id="infoLine">…</p>
+      <p><a class="btn grey" id="repoLink" href="https://github.com/supermattress00-debug/sm-review-k7q2x9" target="_blank" rel="noopener">ملفات الموقع على جيت هاب</a></p>
+    </div>
+    <div class="foot">لوحة التحكم دي جزء من موقعك. مفيش اشتراك ولا شركة في النص.</div>
+  </section>
+</main>
+
+<div class="savebar">
+  <div class="st" id="saveState"><b>كل حاجة محفوظة</b>آخر تعديل اتحفظ على الموقع</div>
+  <button id="btnSave">احفظ ونشر</button>
+</div>
+
+<div class="modal" id="keyModal">
+  <div class="sheet">
+    <h3>المفتاح (مرة واحدة بس)</h3>
+    <p style="font-size:13px;color:#6b6b6b;line-height:1.7;margin:0 0 4px">اللوحة بتحفظ على موقعك على جيت هاب. عشان كده محتاجة مفتاح من حسابك، بتعمله بنفسك مرة واحدة وبيشتغل سنة.</p>
+    <ol>
+      <li>اضغط <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>الرابط ده</b></a> (لو طلب تسجيل دخول، سجّل بحسابك).</li>
+      <li>لو ظهرت صفحة <b>Confirm access</b>: اضغط <b>Verify via email</b>، وهيوصلك كود على إيميل الحساب، اكتبه هناك.</li>
+      <li>في خانة <b>Token name</b> اكتب: <bdi>super-mattress-dashboard</bdi></li>
+      <li><b>Expiration</b>: اختار <b>1 year</b></li>
+      <li><b>Repository access</b>: اختار <b>Only select repositories</b> واختار <bdi>sm-review-k7q2x9</bdi></li>
+      <li>انزل لـ <b>Permissions</b> ← <b>Repository permissions</b> ← <b>Contents</b> وخليها <b>Read and write</b></li>
+      <li>اضغط <b>Generate token</b> في آخر الصفحة، وانسخ المفتاح (بيبدأ بـ <bdi>github_pat_</bdi>)</li>
+      <li>الصقه هنا:</li>
+    </ol>
+    <input id="keyInput" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+    <div class="row">
+      <button class="btn main" id="btnKeySave">تحقق واحفظ المفتاح</button>
+      <button class="btn grey" id="btnKeyClose">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+var OWNER='supermattress00-debug', REPO='sm-review-k7q2x9', BRANCH='main';
+var LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+var OVERRIDE=LOCAL?new URLSearchParams(location.search).get('api'):null;
+var API=OVERRIDE||('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/');
+var TK='sm_gh_token_v2', BK='sm_backup_v1', DK='sm_draft_v1';
+
+var D=null;                    // the live data object
+var sel={};                    // which height tab is open per model
+var dirty=false;
+var photoChanges={};           // id -> dataURL
+var token=localStorage.getItem(TK)||'';
+
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var fmt=function(n){return (n||0).toLocaleString('en-US')};
+
+/* ---------- encoding ---------- */
+function b64enc(str){
+  var b=new TextEncoder().encode(str), out='', CH=0x8000;
+  for(var i=0;i<b.length;i+=CH) out+=String.fromCharCode.apply(null,b.subarray(i,i+CH));
+  return btoa(out);
+}
+function b64dec(b64){
+  var bin=atob(String(b64).replace(/\s/g,'')), u=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(u);
+}
+
+/* ---------- github ---------- */
+function api(path,opts){
+  opts=opts||{};
+  var h=opts.headers||{};
+  h['Accept']='application/vnd.github+json';
+  if(token) h['Authorization']='Bearer '+token;
+  if(opts.body) h['Content-Type']='application/json';
+  return fetch(API+path,{method:opts.method||'GET',headers:h,body:opts.body,cache:'no-store'});
+}
+function ghErr(r,body){
+  var e=new Error('http '+r.status);
+  e.status=r.status; e.body=body||'';
+  return e;
+}
+async function getFile(path){
+  var r=await api(path+'?ref='+BRANCH+'&t='+Date.now());
+  if(!r.ok) throw ghErr(r,await r.text());
+  var j=await r.json();
+  if(!j.content) throw new Error('empty '+path);
+  return {text:b64dec(j.content),sha:j.sha};
+}
+async function putFile(path,text,message,sha){
+  var body=JSON.stringify({message:message,content:b64enc(text),branch:BRANCH,sha:sha});
+  var r=await api(path,{method:'PUT',body:body});
+  if(!r.ok) throw ghErr(r,await r.text());
+  return await r.json();
+}
+
+/* ---------- data file ---------- */
+var HEAD='/* ============================================================\n'+
+'   بيانات موقع سوبر ماتريس — الموديلات والمقاسات والأسعار\n'+
+'   الملف ده بيتعدل من لوحة التحكم (admin.html).\n'+
+'   متعدلوش بإيدك: أي غلطة في الفواصل توقف الأسعار عن الظهور.\n'+
+'   ============================================================ */\n'+
+'var SM_DATA = ';
+var TAIL=';\n\n'+
+'var SIZES = SM_DATA.sizes;\n'+
+'var superGroups = SM_DATA.groups.super;\n'+
+'var masterGroups = SM_DATA.groups.master;\n'+
+'var SM_SETTINGS = SM_DATA.settings || {};\n'+
+'/* ===== نهاية البيانات ===== */\n';
+var A='var SM_DATA = ', B=';\n\nvar SIZES = SM_DATA.sizes;';
+
+function parseData(text){
+  var i=text.indexOf(A), j=text.indexOf(B,i);
+  if(i<0||j<0) throw new Error('bad data file');
+  return JSON.parse(text.slice(i+A.length,j));
+}
+function buildData(d){ return HEAD+JSON.stringify(d,null,1)+TAIL; }
+
+/* ---------- ui helpers ---------- */
+var toastT=null;
+function toast(msg,kind){
+  var t=$('#toast');
+  t.className='toast on'+(kind?' '+kind:'');
+  t.textContent=msg;
+  clearTimeout(toastT);
+  toastT=setTimeout(function(){t.className='toast'},kind==='err'?6000:3500);
+}
+function setState(title,sub,isDirty){
+  var el=$('#saveState');
+  el.className='st'+(isDirty?' dirty':'');
+  el.innerHTML='<b>'+title+'</b>'+(sub||'');
+}
+function markDirty(){
+  dirty=true;
+  try{ localStorage.setItem(DK,JSON.stringify(D)) }catch(e){}
+  setState('فيه تعديلات مش محفوظة','اضغط احفظ ونشر عشان تظهر على الموقع',true);
+}
+function markClean(sub){
+  dirty=false;
+  try{ localStorage.removeItem(DK) }catch(e){}
+  setState('كل حاجة محفوظة',sub||'التعديل ظاهر على الموقع',false);
+}
+
+/* ---------- load ---------- */
+async function load(){
+  try{
+    var r=await fetch('data.js?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error('http '+r.status);
+    D=parseData(await r.text());
+    if(!D.settings) D.settings={};
+    renderModels();
+    renderPhotos();
+    loadLivePhotos();
+    var draft=null;
+    try{ draft=localStorage.getItem(DK) }catch(e){}
+    markClean('الأسعار اللي على الموقع دلوقتي');
+    if(draft){
+      try{
+        var d2=JSON.parse(draft);
+        if(JSON.stringify(d2)!==JSON.stringify(D)){ $('#draftBar').style.display='block'; setState('فيه تعديلات لسه ما اتحفظتش','اختار «رجّع التعديلات» فوق'); try{ localStorage.setItem(DK,draft) }catch(e){} }
+        else { try{ localStorage.removeItem(DK) }catch(e){} }
+      }catch(e){ try{ localStorage.removeItem(DK) }catch(e){} }
+    }
+    checkInfo();
+  }catch(e){
+    $('#loadErr').style.display='block';
+    $('#loadErr').textContent='مش قادر أقرأ بيانات الموقع ('+e.message+'). اتأكد إن النت شغال واعمل تحديث للصفحة.';
+    $('#btnSave').disabled=true;
+  }
+}
+
+/* ---------- models ---------- */
+var BRANDS=[{k:'super',t:'مراتب سوبر ماتريس'},{k:'master',t:'مراتب ماستر سليب'}];
+
+function modelAt(b,gi,li){ return D.groups[b][gi].lines[li] }
+
+function renderModels(){
+  var out='';
+  BRANDS.forEach(function(br){
+    var groups=D.groups[br.k]||[];
+    out+='<h2 class="brand">'+br.t+'</h2>';
+    groups.forEach(function(g,gi){
+      out+='<div class="grp"><h3>'+esc(g.title)+'</h3>';
+      g.lines.forEach(function(l,li){
+        out+=modelHTML(br.k,gi,li,l);
+      });
+      out+='<button class="addm" data-add="'+br.k+'|'+gi+'">+ موديل جديد في «'+esc(g.title)+'»</button>';
+      out+='</div>';
+    });
+  });
+  $('#models').innerHTML=out;
+}
+
+function modelHTML(b,gi,li,l){
+  var key=b+'|'+gi+'|'+li;
+  var hi=sel[key]||0;
+  if(hi>=l.variants.length) hi=0;
+  var v=l.variants[hi];
+  var hs='<div class="hs"><span class="lb">الارتفاع:</span>';
+  l.variants.forEach(function(x,i){
+    hs+='<button data-h="'+i+'" data-k="'+key+'" class="'+(i===hi?'on':'')+'">'+x.h+' سم</button>';
+  });
+  hs+='<button class="add" data-hadd="'+key+'">+ ارتفاع</button></div>';
+  var pg='<div class="pg">';
+  D.sizes.forEach(function(sz,si){
+    var p=(v.p[si]||0);
+    pg+='<label><span>عرض '+sz+'</span><input class="pg-in" type="text" inputmode="numeric" autocomplete="off" value="'+(p?fmt(p):'')+'" data-k="'+key+'" data-si="'+si+'"></label>';
+  });
+  pg+='</div>';
+  var mn=Math.min.apply(null,v.p.filter(function(x){return x>0}))||0;
+  var mx=Math.max.apply(null,v.p)||0;
+  return '<div class="m" data-m="'+key+'">'+
+    '<div class="m-h"><input class="m-name" value="'+esc(l.name)+'" data-k="'+key+'" aria-label="اسم الموديل">'+
+    '<button class="m-del" data-del="'+key+'" aria-label="حذف الموديل">✕</button></div>'+
+    hs+pg+
+    '<div class="sum">السعر <b>من '+fmt(mn)+'</b> لحد <b>'+fmt(mx)+'</b> جنيه · الطول مش بيأثر على السعر</div>'+
+  '</div>';
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function keyParts(k){ // "super|0|2"
+  var p=String(k).split('|');
+  return {b:p[0],gi:+p[1],li:+p[2]};
+}
+
+$('#models').addEventListener('input',function(e){
+  var t=e.target;
+  if(t.classList.contains('m-name')){
+    var k=keyParts(t.dataset.k), m=modelAt(k.b,k.gi,k.li);
+    m.name=t.value; markDirty();
+  }else if(t.classList.contains('pg-in')){
+    var k2=keyParts(t.dataset.k), m2=modelAt(k2.b,k2.gi,k2.li);
+    var hi=sel[t.dataset.k]||0, v=m2.variants[hi];
+    var digits=String(t.value).replace(/[^\d]/g,'');
+    var val=digits?parseInt(digits,10):0;
+    v.p[+t.dataset.si]=val;
+    t.classList.toggle('bad',!(val>0));
+    var box=t.closest('.m'), sum=$('.sum',box);
+    var pos=v.p.filter(function(x){return x>0});
+    sum.innerHTML='السعر <b>من '+fmt(pos.length?Math.min.apply(null,pos):0)+'</b> لحد <b>'+fmt(Math.max.apply(null,v.p))+'</b> جنيه · الطول مش بيأثر على السعر';
+    markDirty();
+  }
+});
+
+$('#models').addEventListener('blur',function(e){
+  var t=e.target;
+  if(t.classList&&t.classList.contains('pg-in')){
+    var k=keyParts(t.dataset.k), m=modelAt(k.b,k.gi,k.li);
+    var hi=sel[t.dataset.k]||0, p=m.variants[hi].p[+t.dataset.si];
+    t.value=p>0?fmt(p):'';
+  }
+},true);
+
+$('#models').addEventListener('click',function(e){
+  var t=e.target.closest('button'); if(!t) return;
+  if(t.dataset.h!==undefined){
+    sel[t.dataset.k]=+t.dataset.h;
+    var k=keyParts(t.dataset.k), m=modelAt(k.b,k.gi,k.li);
+    var box=t.closest('.m');
+    box.outerHTML=modelHTML(k.b,k.gi,k.li,m);
+    return;
+  }
+  if(t.dataset.hadd){
+    var k2=keyParts(t.dataset.hadd), m2=modelAt(k2.b,k2.gi,k2.li);
+    var hv=prompt('الارتفاع بالسنتيمتر؟','25');
+    if(hv===null) return;
+    var num=parseInt(hv,10);
+    if(!(num>0)) return toast('الارتفاع لازم يكون رقم أكبر من صفر','err');
+    m2.variants.push({h:num,p:D.sizes.map(function(){return 0})});
+    sel[k2.b+'|'+k2.gi+'|'+k2.li]=m2.variants.length-1;
+    renderModels(); markDirty();
+    return;
+  }
+  if(t.dataset.del){
+    var k3=keyParts(t.dataset.del), g=D.groups[k3.b][k3.gi];
+    var m3=g.lines[k3.li];
+    if(!confirm('تحذف موديل «'+m3.name+'»؟')) return;
+    g.lines.splice(k3.li,1);
+    renderModels(); markDirty();
+    return;
+  }
+  if(t.dataset.add){
+    var pp=t.dataset.add.split('|'), b=pp[0], gi=+pp[1];
+    var g2=D.groups[b][gi];
+    var src=g2.lines[0];
+    var prices=src?src.variants[0].p.slice():D.sizes.map(function(){return 0});
+    g2.lines.push({name:'موديل جديد',variants:[{h:25,p:prices}]});
+    renderModels(); markDirty();
+    toast('اتضاف موديل جديد. غيّر الاسم والأسعار — الأسعار اللي فيه منسوخة من موديل تاني.','warn');
+    return;
+  }
+});
+
+/* ---------- photos ---------- */
+var PHOTOS=[
+  {id:'ph-hero',t:'الصورة الرئيسية',s:'أول صورة في الموقع وأول صورة في البانر'},
+  {id:'ph-g1',t:'صورة «مراتبنا» ١',s:'قماش المرتبة عن قرب'},
+  {id:'ph-g2',t:'صورة «مراتبنا» ٢',s:'مراتب جاهزة للتوصيل'}
+];
+function renderPhotos(){
+  var out='';
+  PHOTOS.forEach(function(p){
+    out+='<div class="ph"><div class="ph-t">'+p.t+'<small>'+p.s+'</small></div>'+
+      '<img id="pv-'+p.id+'" src="'+(photoChanges[p.id]||'')+'" alt="">'+
+      '<div class="row"><label class="btn">غيّر الصورة<input type="file" accept="image/*" hidden data-ph="'+p.id+'"></label>'+
+      '<button class="btn grey" data-phreset="'+p.id+'">رجّع الأصلية</button></div></div>';
+  });
+  $('#photos').innerHTML=out;
+  PHOTOS.forEach(function(p){
+    var img=$('#pv-'+p.id);
+    if(photoChanges[p.id]) img.src=photoChanges[p.id];
+    else if(livePhotos[p.id]) img.src=livePhotos[p.id];
+  });
+}
+var livePhotos={};
+function livePhoto(id){ return livePhotos[id]||'' }
+async function loadLivePhotos(){
+  try{
+    var r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) return;
+    var doc=new DOMParser().parseFromString(await r.text(),'text/html');
+    PHOTOS.forEach(function(p){
+      var el=doc.getElementById(p.id);
+      if(el&&el.getAttribute('src')){
+        livePhotos[p.id]=new URL(el.getAttribute('src'),location.href).href;
+        if(!photoChanges[p.id]){ var pv=$('#pv-'+p.id); if(pv) pv.src=livePhotos[p.id] }
+      }
+    });
+  }catch(e){}
+}
+$('#photos').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];
+  if(!f) return;
+  var id=e.target.dataset.ph;
+  shrink(f,function(dataUrl){
+    photoChanges[id]=dataUrl;
+    $('#pv-'+id).src=dataUrl;
+    markDirty();
+    toast('الصورة اتغيرت. اضغط احفظ ونشر.');
+  });
+});
+$('#photos').addEventListener('click',function(e){
+  var t=e.target.closest('button'); if(!t||!t.dataset.phreset) return;
+  delete photoChanges[t.dataset.phreset];
+  $('#pv-'+t.dataset.phreset).src=livePhoto(t.dataset.phreset);
+  markDirty();
+});
+function shrink(file,cb){
+  var url=URL.createObjectURL(file), img=new Image();
+  img.onload=function(){
+    var max=1500, w=img.width, h=img.height;
+    if(w>max||h>max){ var r=Math.min(max/w,max/h); w=Math.round(w*r); h=Math.round(h*r) }
+    var c=document.createElement('canvas'); c.width=w; c.height=h;
+    c.getContext('2d').drawImage(img,0,0,w,h);
+    URL.revokeObjectURL(url);
+    cb(c.toDataURL('image/jpeg',0.82));
+  };
+  img.onerror=function(){ URL.revokeObjectURL(url); toast('مش قادر أقرأ الصورة دي','err') };
+  img.src=url;
+}
+
+/* ---------- validation ---------- */
+function validate(d){
+  var errs=[];
+  BRANDS.forEach(function(br){
+    (d.groups[br.k]||[]).forEach(function(g){
+      if(!g.lines.length) errs.push('قسم «'+g.title+'» مفيهوش ولا موديل');
+      g.lines.forEach(function(l){
+        if(!String(l.name||'').trim()) errs.push('فيه موديل من غير اسم');
+        if(!l.variants.length) errs.push('الموديل «'+l.name+'» من غير ارتفاع');
+        l.variants.forEach(function(v){
+          if(!(v.h>0)) errs.push('ارتفاع غلط في «'+l.name+'»');
+          if(v.p.length!==d.sizes.length) errs.push('عدد أسعار «'+l.name+'» مش زي عدد المقاسات');
+          v.p.forEach(function(x,si){
+            if(!(x>0)) errs.push('سعر فاضي أو صفر في «'+l.name+'» (عرض '+d.sizes[si]+')');
+          });
+        });
+      });
+    });
+  });
+  return errs;
+}
+function copyWarnings(d){
+  var w=[], bad=['طبي','بسعر المصنع','%'];
+  BRANDS.forEach(function(br){(d.groups[br.k]||[]).forEach(function(g){g.lines.forEach(function(l){
+    bad.forEach(function(b){ if(String(l.name).indexOf(b)>=0) w.push('«'+l.name+'» فيه كلمة «'+b+'» وده مخالف لقواعد الكلام على الموقع') });
+  })})});
+  return w;
+}
+
+/* ---------- save ---------- */
+async function save(){
+  if(!token){ openKey(); return toast('محتاج المفتاح الأول','err') }
+  if(!D) return;
+  var errs=validate(D);
+  if(errs.length){
+    toast(errs.slice(0,3).join(' · ')+(errs.length>3?' …':''),'err');
+    setState('فيه حاجة ناقصة','راجع الأسعار والارتفاعات',true);
+    return;
+  }
+  var warns=copyWarnings(D);
+  var btn=$('#btnSave');
+  btn.disabled=true;
+  setState('بيتحفظ…','بعت التعديل لجيت هاب',true);
+  try{
+    var dataText=buildData(D);
+    var f=await getFile('data.js');
+    try{ localStorage.setItem(BK,JSON.stringify({text:f.text,at:Date.now()})) }catch(e){}
+    await putWithRetry('data.js',dataText,'تعديل الموديلات والأسعار من لوحة التحكم');
+    var ids=Object.keys(photoChanges);
+    if(ids.length){
+      setState('بيرفع الصور…','',true);
+      var idx=await getFile('index.html');
+      var html=idx.text;
+      ids.forEach(function(id){ html=setPhoto(html,id,photoChanges[id]) });
+      await putWithRetry('index.html',html,'تغيير صور الموقع من لوحة التحكم');
+      photoChanges={};
+      renderPhotos();
+    }
+    markClean('الموقع هيتحدّث لوحده خلال دقيقة تقريبًا');
+    showOk();
+    toast('اتحفظ ✓ الموقع هيتحدّث خلال دقيقة تقريبًا','ok');
+    if(warns.length) toast(warns[0],'warn');
+  }catch(e){
+    setState('مش اتحفظ','التعديل لسه عندك، جرّب تاني',true);
+    toast(errMsg(e),'err');
+  }
+  btn.disabled=false;
+}
+async function putWithRetry(path,text,msg){
+  var sha=(await getFile(path)).sha;
+  try{
+    return await putFile(path,text,msg,sha);
+  }catch(e){
+    if(e.status===409){ // someone else committed meanwhile
+      var sha2=(await getFile(path)).sha;
+      return await putFile(path,text,msg,sha2);
+    }
+    throw e;
+  }
+}
+function setPhoto(html,id,dataUrl){
+  var re=new RegExp('(<img id="'+id+'"[^>]*?src=")[^"]*(")');
+  if(!re.test(html)) throw new Error('مش لاقي مكان الصورة ('+id+') في الصفحة');
+  return html.replace(re,function(m,a,b){return a+dataUrl+b});
+}
+function errMsg(e){
+  if(e.status===401) return 'المفتاح مش مقبول أو انتهت صلاحيته. اضغط «المفتاح» واعمل واحد جديد.';
+  if(e.status===403) return 'المفتاح مش عنده صلاحية تعديل. اتأكد إن Contents = Read and write.';
+  if(e.status===404) return 'مش لاقي ملف الموقع على جيت هاب. اتأكد إن الريبو موجود.';
+  if(e.status===409) return 'فيه تعديل تاني حصل في نفس الوقت. جرّب تحفظ تاني.';
+  if(e.message==='Failed to fetch') return 'النت قطع. جرّب تاني.';
+  return 'حصلت مشكلة: '+e.message;
+}
+function showOk(){
+  var box=$('#okbox');
+  box.innerHTML='<b>اتحفظ ✓</b><br>جيت هاب بيجهّز الموقع، بياخد من ٣٠ لـ ٩٠ ثانية. بعد كده افتح الموقع واعمل تحديث.<br><a href="./" target="_blank" rel="noopener">افتح الموقع</a>';
+  box.className='okbox on';
+  setTimeout(function(){box.className='okbox'},12000);
+}
+
+/* ---------- key ---------- */
+function openKey(){ $('#keyModal').className='modal on'; setTimeout(function(){$('#keyInput').focus()},200) }
+function closeKey(){ $('#keyModal').className='modal' }
+$('#btnKey').onclick=openKey;
+$('#btnKey2').onclick=openKey;
+$('#btnKeyClose').onclick=closeKey;
+$('#btnKeySave').onclick=async function(){
+  var v=$('#keyInput').value.trim();
+  if(!/^github_pat_|^ghp_/.test(v)) return toast('المفتاح بيبدأ بـ github_pat_ — اتأكد إنك نسخته كله','err');
+  var btn=this; btn.disabled=true; btn.textContent='بيتحقق…';
+  try{
+    var r=await fetch(API+'data.js',{headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+v},cache:'no-store'});
+    if(r.status===401) throw ghErr(r);
+    if(!r.ok) throw ghErr(r);
+    token=v; localStorage.setItem(TK,v);
+    $('#keyInput').value='';
+    closeKey();
+    setChip(true);
+    toast('المفتاح شغال ✓');
+  }catch(e){
+    toast(e.status===401?'المفتاح مش صحيح. جرّب تنسخه تاني من جيت هاب.':'مش قادر أتحقق من المفتاح ('+e.message+')','err');
+  }
+  btn.disabled=false; btn.textContent='تحقق واحفظ المفتاح';
+};
+function setChip(ok){
+  var c=$('#btnKey');
+  c.textContent=ok?'المفتاح ✓':'المفتاح';
+  c.className='chip'+(ok?' on':'');
+}
+
+/* ---------- undo ---------- */
+$('#btnUndo').onclick=async function(){
+  var raw=null;
+  try{ raw=localStorage.getItem(BK) }catch(e){}
+  if(!raw) return toast('مفيش نسخة سابقة محفوظة على الموبايل ده','err');
+  var bk=JSON.parse(raw);
+  if(!confirm('ترجع الأسعار اللي كانت قبل آخر حفظ؟')) return;
+  if(!token) return openKey();
+  this.disabled=true;
+  try{
+    await putWithRetry('data.js',bk.text,'رجوع للنسخة السابقة من لوحة التحكم');
+    D=parseData(bk.text);
+    renderModels();
+    markClean('رجعت للنسخة السابقة');
+    toast('رجعنا للنسخة السابقة ✓');
+  }catch(e){ toast(errMsg(e),'err') }
+  this.disabled=false;
+};
+
+/* ---------- info ---------- */
+async function checkInfo(){
+  var line=$('#infoLine');
+  var parts=[];
+  parts.push('بيتحفظ على ريبو <bdi>'+OWNER+'/'+REPO+'</bdi>');
+  try{
+    var r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/commits?path=data.js&per_page=1',{cache:'no-store'});
+    if(r.ok){
+      var j=await r.json();
+      if(j[0]&&j[0].commit) parts.push('آخر تعديل محفوظ: '+new Date(j[0].commit.committer.date).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}));
+    }
+  }catch(e){}
+  line.innerHTML=parts.join('<br>');
+}
+
+$('#draftRestore').onclick=function(){
+  try{
+    D=JSON.parse(localStorage.getItem(DK));
+    if(!D.settings) D.settings={};
+    renderModels(); $('#draftBar').style.display='none'; markDirty();
+    toast('رجعت التعديلات اللي ما اتحفظتش');
+  }catch(e){ toast('مش قادر أرجّعها','err') }
+};
+$('#draftDrop').onclick=function(){
+  try{ localStorage.removeItem(DK) }catch(e){}
+  $('#draftBar').style.display='none';
+};
+
+/* ---------- tabs ---------- */
+$$('.tabs button').forEach(function(b){
+  b.onclick=function(){
+    $$('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+    ['models','photos','more'].forEach(function(t){ $('#t-'+t).hidden=(t!==b.dataset.tab) });
+    window.scrollTo(0,0);
+  };
+});
+
+/* ---------- boot ---------- */
+$('#btnSave').onclick=save;
+window.addEventListener('beforeunload',function(e){ if(dirty){ e.preventDefault(); e.returnValue='' } });
+setChip(!!token);
+load();
+if(!token) setTimeout(openKey,600);
+})();
+</script>
+</body>
+</html>
