@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>(function(){try{if(localStorage.getItem('sm-view')==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1280');document.documentElement.setAttribute('data-view','desktop')}}catch(e){}})();</script>
+<script>(function(){try{if(localStorage.getItem('sm-view')==='desktop'){var w=1280,sw=(window.screen&&window.screen.width)||window.innerWidth||390,sc=Math.min(1,sw/w);var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width='+w+', initial-scale='+sc.toFixed(3)+', minimum-scale=0.1, maximum-scale=5, user-scalable=yes');document.documentElement.setAttribute('data-view','desktop')}}catch(e){}})();</script>
 <title>سوبر ماتريس | شركة مراتب في القليوبية</title>
 <meta name="description" content="سوبر ماتريس شركة مراتب في القليوبية. موديلات سوست متصلة وسوست منفصلة وريبوند بالمقاسات والأسعار، واطلب على واتساب.">
 <meta name="robots" content="noindex, nofollow">
