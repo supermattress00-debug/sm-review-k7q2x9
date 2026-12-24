@@ -19,7 +19,7 @@ function view(id,html){var d=document.createElement('div');d.id='v-'+id;d.classN
 var waBtn=function(t,label){return '<a class="sm-btn sm-btn-main" target="_blank" rel="noopener" href="'+wa(t)+'">'+label+'</a>'};
 view('model','');
 // contact
-view('contact','<h1>اتصل بنا</h1><p class="sm-lead">كلمنا على واتساب أو بالتليفون، وهنرد عليك.</p><div class="sm-card"><div class="sm-row"><div><b>الموبايل / واتساب</b><span><bdi>'+PHONE+'</bdi></span></div></div><div class="sm-row"><div><b>مواعيد المصنع</b><span>من 9 الصبح لـ 5 العصر</span></div></div><div class="sm-row"><div><b>المصنع</b><span>مصنع ماستر سليب وسوبر ماترس، القليوبية</span></div></div></div><div class="ex-acts">'+waBtn('أهلا، عندي استفسار','اكتب لنا على واتساب')+'<a class="sm-btn sm-btn-ghost" href="tel:+2'+PHONE+'">اتصل</a><a class="sm-btn sm-btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B5%D9%86%D8%B9%20%D9%85%D8%A7%D8%B3%D8%AA%D8%B1%20%D8%B3%D9%84%D9%8A%D8%A8%20%D9%88%D8%B3%D9%88%D8%A8%D8%B1%20%D9%85%D8%A7%D8%AA%D8%B1%D8%B3">موقع المصنع على الخريطة</a></div><p class="ex-small"><a href="#/quote" style="text-decoration:underline">أو اطلب عرض سعر</a></p>');
+view('contact','<h1>اتصل بنا</h1><p class="sm-lead">كلمنا على واتساب أو بالتليفون، وهنرد عليك.</p><div class="sm-card"><div class="sm-row"><div><b>الموبايل / واتساب</b><span><bdi>'+PHONE+'</bdi></span></div></div><div class="sm-row"><div><b>مواعيد العمل</b><span>من 9 الصبح لـ 5 العصر</span></div></div><div class="sm-row"><div><b>مكان الشركة</b><span>ماستر سليب للمراتب الجاهزة، القليوبية</span></div></div></div><div class="ex-acts">'+waBtn('أهلا، عندي استفسار','اكتب لنا على واتساب')+'<a class="sm-btn sm-btn-ghost" href="tel:+2'+PHONE+'">اتصل</a><a class="sm-btn sm-btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B5%D9%86%D8%B9%20%D9%85%D8%A7%D8%B3%D8%AA%D8%B1%20%D8%B3%D9%84%D9%8A%D8%A8%20%D9%88%D8%B3%D9%88%D8%A8%D8%B1%20%D9%85%D8%A7%D8%AA%D8%B1%D8%B3">موقع الشركة على الخريطة</a></div><p class="ex-small"><a href="#/quote" style="text-decoration:underline">أو اطلب عرض سعر</a></p>');
 // privacy
 view('privacy','<h1>سياسة الخصوصية</h1><div class="sm-note">دي سياسة الخصوصية بتاعة سوبر ماتريس نفسها، وبتوصف اللي الموقع بيعمله فعلاً.</div><p class="sm-lead">الموقع مش بيعمل حسابات، ومش بيحفظ بياناتك عنده.</p><ul class="ex-list"><li><b>نماذج الموقع</b> (طلب عرض سعر، تسجيل التجار، تفعيل الضمان) مش بتحفظ أي حاجة على الموقع. النموذج بيجهّز رسالة فيها اللي كتبته، وبيفتح واتساب، وإنت اللي بتبعتها بنفسك.</li><li><b>صورة الفاتورة</b> في تفعيل الضمان بتتبعت في محادثة واتساب نفسها، مش بتترفع على الموقع.</li><li>مفيش حساب عميل ولا تسجيل دخول على الموقع.</li><li>مفيش أدوات تحليلات ولا تتبع ولا إعلانات على الموقع.</li><li>الموقع مش بيحط كوكيز خاصة بيه.</li><li>خط الكتابة (Cairo) بيتحمّل من Google Fonts، والطلب ده بيروح لسيرفرات جوجل.</li><li>الموقع ينفع يتثبت على الموبايل كتطبيق. وبعد أول زيارة المتصفح بيحفظ نسخة من صفحات الموقع على جهازك عشان يفتح من غير نت، ودي حاجة على جهازك إنت مش على الموقع.</li></ul><div class="sm-card"><div class="sm-row"><div><b>سؤال عن بياناتك</b><span>كلمنا على <bdi>'+PHONE+'</bdi></span></div><a class="sm-btn sm-btn-ghost" href="tel:+2'+PHONE+'">اتصل</a></div></div><div class="ex-acts">'+waBtn('أهلا، عندي سؤال عن الخصوصية وبياناتي','اسأل على واتساب')+'</div>');
 // guarantee
@@ -66,7 +66,7 @@ function renderModel(i){var m=MODELS[i],v=$('#v-model');
 function addLinks(){['models','master'].forEach(function(id){var s=document.getElementById(id);if(!s)return;$$('.sm-card',s).forEach(function(c){var h=$('h3',c);if(!h||$('.sm-more',c))return;var idx=-1;MODELS.forEach(function(m,k){if(idx<0&&m.n===h.textContent.trim()&&((id==='models')===(m.b==='سوبر ماتريس')))idx=k});if(idx<0)return;var a=document.createElement('a');a.className='sm-more';a.href='#/model/'+idx;a.textContent='صفحة الموديل';h.insertAdjacentElement('afterend',a)})})}
 // routing
 var VIEWS=['home','about','dealers','warranty','contact','privacy','guarantee','returns','quote','pick','model'];
-var TITLES={home:'سوبر ماتريس | مصنع مراتب في القليوبية',about:'من نحن | سوبر ماتريس',dealers:'للتجار والموزعين | سوبر ماتريس',warranty:'تفعيل الضمان | سوبر ماتريس',contact:'اتصل بنا | سوبر ماتريس',privacy:'سياسة الخصوصية | سوبر ماتريس',guarantee:'الضمان وخدمة ما بعد البيع | سوبر ماتريس',returns:'تجربة واستبدال | سوبر ماتريس',quote:'اطلب عرض سعر | سوبر ماتريس',pick:'اختار مرتبتك | سوبر ماتريس'};
+var TITLES={home:'سوبر ماتريس | شركة مراتب في القليوبية',about:'من نحن | سوبر ماتريس',dealers:'للتجار والموزعين | سوبر ماتريس',warranty:'تفعيل الضمان | سوبر ماتريس',contact:'اتصل بنا | سوبر ماتريس',privacy:'سياسة الخصوصية | سوبر ماتريس',guarantee:'الضمان وخدمة ما بعد البيع | سوبر ماتريس',returns:'تجربة واستبدال | سوبر ماتريس',quote:'اطلب عرض سعر | سوبر ماتريس',pick:'اختار مرتبتك | سوبر ماتريس'};
 function show(v){$$('.sm-page-view').forEach(function(e){e.classList.toggle('on',e.id==='v-'+v)});if(TITLES[v])document.title=TITLES[v]}
 function hashFor(v){return v==='home'?'#/':'#/'+v}
 window.go=function(v,sc){show(v);var h=hashFor(v);if(location.hash!==h&&!(v==='home'&&(location.hash===''||location.hash==='#')))history.pushState(null,'',h);if(sc){var t=document.getElementById(sc);t&&t.scrollIntoView()}else window.scrollTo(0,0)};
@@ -77,7 +77,7 @@ window.addEventListener('hashchange',route);window.addEventListener('popstate',r
 // menu + footer links
 var extra=[['اختار مرتبتك','pick'],['اطلب عرض سعر','quote'],['الضمان وخدمة ما بعد البيع','guarantee'],['تجربة واستبدال','returns'],['اتصل بنا','contact'],['سياسة الخصوصية','privacy']];
 var hp=$('.hm-p');if(hp)extra.forEach(function(x){var a=document.createElement('a');a.textContent=x[0];a.href='#/'+x[1];a.onclick=function(){$('.hm-o').classList.remove('on')};hp.appendChild(a)});
-var ft=$('.sm-foot');if(ft){var d=document.createElement('div');d.className='ex-links';d.innerHTML=extra.map(function(x){return '<a href="#/'+x[1]+'">'+x[0]+'</a>'}).join('');ft.appendChild(d);ft.style.flexWrap='wrap'}
+/* الفوتر بقى بأعمدة في index.html، مفيش روابط زيادة */
 // home entry points
 var tw=$('.ht-w');if(tw){var e=document.createElement('div');e.className='ex-acts';e.style.padding='10px 0';e.innerHTML='<a class="sm-btn sm-btn-main" href="#/pick">اختار مرتبتك</a><a class="sm-btn sm-btn-ghost" href="#/quote">اطلب عرض سعر</a>';tw.appendChild(e)}
 addLinks();new MutationObserver(addLinks).observe(main,{childList:true,subtree:true});
@@ -125,20 +125,14 @@ route();
     var clamp=function(v){v=Math.round(v/100)*100;if(v<P0)v=P0;if(v>P1)v=P1;return v};
 
     var css=''
-    +'.sm-fx{max-width:1100px;margin:0 auto;padding:0}'
-    +'.sm-fx-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:8px 20px 2px}'
-    +'.sm-fx-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;flex:1 1 100%;min-width:0;scrollbar-width:none}'
-    +'.sm-fx-chips::-webkit-scrollbar{display:none}'
-    +'.fx-chip{flex:none;min-height:46px;padding:5px 14px;border-radius:14px;border:1.5px solid #e6d3bb;background:#fff;color:var(--ink);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:background .2s,border-color .2s}'
-    +'.fx-chip small{font-size:11.5px;font-weight:700;color:var(--mut);margin-top:2px}'
-    +'.fx-chip.on{background:var(--o);border-color:var(--o);color:#111}'
-    +'.fx-chip.on small{color:#4a3108}'
+    +'.sm-fx{max-width:100%;margin:0;padding:0}'
+    +'.sm-fx-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:4px 0 6px}'
     +'.fx-toggle{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #e6d3bb;background:#fff6ec;color:var(--ot);font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:6px}'
     +'.fx-badge{min-width:20px;height:20px;border-radius:999px;background:var(--o);color:#111;font-size:12px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 5px}'
     +'.fx-badge.on{display:inline-flex}'
     +'.sm-fx-body{display:block}'
     +'.sm-fx-main{min-width:0}'
-    +'.sm-fx-side{display:none;background:#fff;border:1px solid #eee3d6;border-radius:16px;padding:14px;margin:4px 20px 4px;scroll-margin-top:130px}'
+    +'.sm-fx-side{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:4px 0 10px;scroll-margin-top:150px}'
     +'.sm-fx-side.open{display:block}'
     +'.fx-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}'
     +'.fx-h b{font-size:16px}'
@@ -153,17 +147,17 @@ route();
     +'.fx-price label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:8px 0 2px}'
     +'.fx-price bdi{color:var(--ot);font-weight:800}'
     +'.fx-price input{width:100%;accent-color:#f58a07;height:30px}'
-    +'.fx-sum{margin:10px 20px 0;font-size:13.5px;color:var(--mut);line-height:1.6}'
+    +'.fx-sum{margin:6px 0 0;font-size:13.5px;color:var(--mut);line-height:1.6}'
     +'.fx-sum b{color:var(--ink)}'
-    +'.fx-empty{display:none;background:#fff6ec;border:1px solid #eee3d6;border-inline-start:4px solid #f58a07;border-radius:12px;padding:12px 14px;margin:10px 20px 0;font-size:14px;line-height:1.7}'
+    +'.fx-empty{display:none;background:#fff6ec;border:1px solid var(--line);border-inline-start:4px solid #f58a07;border-radius:12px;padding:12px 14px;margin:10px 0 0;font-size:14px;line-height:1.7}'
     +'.fx-empty.on{display:block}'
     +'.fx-empty a{color:var(--ot);font-weight:800;text-decoration:underline}'
     +'.fx-off{display:none!important}'
     +'@media (min-width:900px){'
-    +'.sm-fx-bar{padding:8px 32px 2px}'
+    +'.sm-fx-bar{padding:4px 0 6px}'
     +'.sm-fx-body{display:flex;gap:20px;align-items:flex-start}'
     +'.sm-fx-main{flex:1 1 auto;order:0}'
-    +'.sm-fx-side{display:block!important;order:1;flex:0 0 226px;position:sticky;top:118px;margin:0;scroll-margin-top:130px}'
+    +'.sm-fx-side{display:block!important;order:1;flex:0 0 226px;position:sticky;top:132px;margin:0;scroll-margin-top:130px}'
     +'.fx-toggle{display:none}'
     +'.sm-fx-side .sm-fx-side-in{display:block}'
     +'}';
@@ -184,7 +178,6 @@ route();
     }).join('');
     wrap.innerHTML=''
       +'<div class="sm-fx-bar">'
-      +'<div class="sm-fx-chips" role="group" aria-label="مقاس المرتبة">'+chips+'</div>'
       +'<button type="button" class="fx-toggle" id="fxToggle" aria-expanded="false" aria-controls="fxSide">الفلاتر <span class="fx-badge" id="fxBadge">0</span></button>'
       +'</div>'
       +'<div class="sm-fx-body">'
@@ -252,7 +245,7 @@ route();
       return b.every(function(w){return S.ws.indexOf(w)>-1});
     }
     function paint(){
-      [].slice.call(wrap.querySelectorAll('.fx-chip')).forEach(function(c){
+      [].slice.call(document.querySelectorAll('[data-band]')).forEach(function(c){
         var on=bandOn(+c.dataset.band);
         c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');
       });
@@ -282,9 +275,8 @@ route();
           ok=(p!==null&&p>=S.lo&&p<=S.hi);
         }
         o.el.classList.toggle('fx-off',!ok);
-        var btn=o.el.querySelector('[data-w="'+(wIdx===null?0:wIdx)+'"]');
-        if(btn&&!btn.classList.contains('is-on'))btn.click();
       });
+      if(typeof window.SM_setWidth==='function')window.SM_setWidth(wIdx===null?null:SIZES[wIdx]);
       var shown=cards.filter(function(o){return !o.el.classList.contains('fx-off')}).length;
       main.querySelectorAll('.sm-lines').forEach(function(l){
         var any=[].slice.call(l.children).some(function(c){return !c.classList.contains('fx-off')});
@@ -336,6 +328,13 @@ route();
     document.getElementById('fxHi').addEventListener('input',function(){
       S.hi=clamp(+this.value);
       if(S.hi<S.lo)S.lo=S.hi;
+      apply();
+    });
+    document.addEventListener('click',function(e){
+      var c=e.target.closest?e.target.closest('[data-band]'):null;
+      if(!c)return;
+      var i=+c.dataset.band;
+      S.ws=bandOn(i)?null:BANDS[i].w.slice();
       apply();
     });
     apply();
