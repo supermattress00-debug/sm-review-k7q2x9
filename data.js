@@ -7,6 +7,12 @@ var SM_DATA = {
  "settings": {
   "wa": "201020983644"
  },
+ "photos": {
+  "ph-hero": "img/hero.jpg",
+  "ph-mattress": "img/photo-mattress.jpg",
+  "ph-fabric": "img/photo-fabric.jpg",
+  "ph-delivery": "img/photo-delivery.jpg"
+ },
  "sizes": [
   100,
   120,

@@ -68,7 +68,7 @@
   <section class="hero">
     <div class="wrap" style="padding:0 12px">
       <div class="hero-in">
-        <img src="hero-mattress.jpg" alt="مرتبة سوبر ماتريس بقماشها المشجّر وقاعدتها الكحلي" fetchpriority="high">
+        <img id="ph-hero" src="img/hero.jpg" alt="مرتبة سوبر ماتريس بقماشها المشجّر وقاعدتها الكحلي" fetchpriority="high">
         <div class="pad">
           <span class="badge">شركة مراتب في القليوبية</span>
           <h1>نوم أعمق،<br><em>وراحة تدوم</em></h1>
@@ -151,9 +151,9 @@
     <div class="wrap">
       <h2>مراتبنا</h2>
       <div class="gal">
-        <img src="photo-mattress.jpg" alt="مرتبة سوبر ماتريس بغلافها" loading="lazy">
-        <img src="photo-fabric.jpg" alt="قماش المرتبة عن قرب" loading="lazy">
-        <img src="photo-delivery.jpg" alt="مراتب جاهزة للتوصيل" loading="lazy">
+        <img id="ph-mattress" src="img/photo-mattress.jpg" alt="مرتبة سوبر ماتريس بغلافها" loading="lazy">
+        <img id="ph-fabric" src="img/photo-fabric.jpg" alt="قماش المرتبة عن قرب" loading="lazy">
+        <img id="ph-delivery" src="img/photo-delivery.jpg" alt="مراتب جاهزة للتوصيل" loading="lazy">
       </div>
     </div>
   </section>
@@ -331,5 +331,7 @@ window.open('https://wa.me/201020983644?text='+encodeURIComponent(lines.join('\n
 <script src="ext.js?v=4"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})})}</script>
 </div>
+<script>/* الصور: لو اللوحة رفعت نسخة جديدة، الخريطة في data.js بتغيّر اللينك هنا */
+(function(){try{var P=(window.SM_DATA&&SM_DATA.photos)||{};Object.keys(P).forEach(function(id){var el=document.getElementById(id);if(el&&P[id]&&el.getAttribute('src')!==P[id])el.src=P[id];});}catch(e){}})();</script>
 </body>
 </html>

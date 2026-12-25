@@ -8,11 +8,12 @@
   var LENS=[190,195,200];
   var WA=(window.SM_SETTINGS&&SM_SETTINGS.wa)||'201020983644';
   var fmt=function(n){return Number(n).toLocaleString('en-US')};
-  var PHOTO={'سوست متصلة':'photo-mattress.jpg','سوست منفصلة (بوكيت)':'photo-fabric.jpg','ريبوند':'photo-delivery.jpg'};
+  var PHOTO={'سوست متصلة':'img/photo-mattress.jpg','سوست منفصلة (بوكيت)':'img/photo-fabric.jpg','ريبوند':'img/photo-delivery.jpg'};
+  var PKEY={'سوست متصلة':'ph-mattress','سوست منفصلة (بوكيت)':'ph-fabric','ريبوند':'ph-delivery'};
   var cards=[];
   var CURW=null;
 
-  function photo(g){return PHOTO[g]||'photo-mattress.jpg'}
+  function photo(g){var P=(SM_DATA&&SM_DATA.photos)||{};return P[PKEY[g]]||PHOTO[g]||'img/photo-mattress.jpg'}
   function heights(l){return (l.variants||[]).map(function(v){return v.h})}
   function hLabel(l){var h=heights(l);return h.length>1?('ارتفاعات '+h.join('، ')+' سم'):('ارتفاع '+h[0]+' سم')}
   function priceAt(l,w){

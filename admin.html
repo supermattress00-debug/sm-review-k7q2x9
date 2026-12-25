@@ -291,7 +291,6 @@ async function load(){
     if(!D.settings) D.settings={};
     renderModels();
     renderPhotos();
-    loadLivePhotos();
     var draft=null;
     try{ draft=localStorage.getItem(DK) }catch(e){}
     markClean('الأسعار اللي على الموقع دلوقتي');
@@ -434,10 +433,12 @@ $('#models').addEventListener('click',function(e){
 });
 
 /* ---------- photos ---------- */
+var PHOTO_SLOT={'ph-hero':'hero','ph-mattress':'photo-mattress','ph-fabric':'photo-fabric','ph-delivery':'photo-delivery'};
 var PHOTOS=[
-  {id:'ph-hero',t:'الصورة الرئيسية',s:'أول صورة في الموقع وأول صورة في البانر'},
-  {id:'ph-g1',t:'صورة «مراتبنا» ١',s:'قماش المرتبة عن قرب'},
-  {id:'ph-g2',t:'صورة «مراتبنا» ٢',s:'مراتب جاهزة للتوصيل'}
+  {id:'ph-hero',t:'الصورة الرئيسية',s:'أول صورة في الموقع (الهيرو)'},
+  {id:'ph-mattress',t:'صورة «مراتبنا» ١',s:'وكمان كروت «سوست متصلة»'},
+  {id:'ph-fabric',t:'صورة «مراتبنا» ٢',s:'قماش المرتبة — كروت «بوكيت»'},
+  {id:'ph-delivery',t:'صورة «مراتبنا» ٣',s:'مراتب جاهزة للتوصيل — كروت «ريبوند»'}
 ];
 function renderPhotos(){
   var out='';
@@ -451,26 +452,11 @@ function renderPhotos(){
   $('#photos').innerHTML=out;
   PHOTOS.forEach(function(p){
     var img=$('#pv-'+p.id);
-    if(photoChanges[p.id]) img.src=photoChanges[p.id];
-    else if(livePhotos[p.id]) img.src=livePhotos[p.id];
+    var src=photoChanges[p.id]||(D&&D.photos&&D.photos[p.id])||'';
+    if(src) img.src=src;
   });
 }
-var livePhotos={};
-function livePhoto(id){ return livePhotos[id]||'' }
-async function loadLivePhotos(){
-  try{
-    var r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok) return;
-    var doc=new DOMParser().parseFromString(await r.text(),'text/html');
-    PHOTOS.forEach(function(p){
-      var el=doc.getElementById(p.id);
-      if(el&&el.getAttribute('src')){
-        livePhotos[p.id]=new URL(el.getAttribute('src'),location.href).href;
-        if(!photoChanges[p.id]){ var pv=$('#pv-'+p.id); if(pv) pv.src=livePhotos[p.id] }
-      }
-    });
-  }catch(e){}
-}
+function livePhoto(id){ return (D&&D.photos&&D.photos[id])||'' }
 $('#photos').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0];
   if(!f) return;
@@ -489,7 +475,7 @@ $('#photos').addEventListener('change',function(e){
 $('#photos').addEventListener('click',function(e){
   var t=e.target.closest('button'); if(!t||!t.dataset.phreset) return;
   delete photoChanges[t.dataset.phreset];
-  $('#pv-'+t.dataset.phreset).src=livePhoto(t.dataset.phreset);
+  $('#pv-'+t.dataset.phreset).src=livePhoto(t.dataset.phreset)||'';
   var sz=$('#sz-'+t.dataset.phreset); if(sz) sz.textContent='';
   markDirty();
 });
@@ -572,20 +558,35 @@ async function save(){
   btn.disabled=true;
   setState('بيتحفظ…','بعت التعديل لجيت هاب',true);
   try{
+    var ids=Object.keys(photoChanges), olds=[], patched={};
+    if(ids.length){
+      setState('بيرفع الصور…','',true);
+      if(!D.photos) D.photos={};
+      for(var pi=0;pi<ids.length;pi++){
+        var pid=ids[pi], slot=PHOTO_SLOT[pid]||pid, ts=Date.now()+pi;
+        var fn='img/'+slot+'-'+ts+'.jpg';
+        await putNew(fn,photoChanges[pid].split(',')[1],'صورة جديدة: '+fn);
+        var prev=D.photos[pid];
+        D.photos[pid]=fn;
+        if(prev&&prev!==fn&&/^img\//.test(prev)) olds.push({pid:pid,path:prev});
+      }
+      // 2) نفس اللينك الجديد في الصفحة نفسها، عشان الزائر ميجيبش الصورة القديمة الأول
+      setState('بيحدّث الصفحة…','',true);
+      var idx=await getFile('index.html'), html=idx.text, touched=false;
+      ids.forEach(function(pid){
+        var r=patchImg(html,pid,D.photos[pid]);
+        if(r!==null){ html=r; touched=true; patched[pid]=1 }
+      });
+      if(touched) await putWithRetry('index.html',html,'صور الموقع: تحديث روابط الصور');
+      photoChanges={};
+    }
     var dataText=buildData(D);
     var f=await getFile('data.js');
     try{ localStorage.setItem(BK,JSON.stringify({text:f.text,at:Date.now()})) }catch(e){}
-    await putWithRetry('data.js',dataText,'تعديل الموديلات والأسعار من لوحة التحكم');
-    var ids=Object.keys(photoChanges);
-    if(ids.length){
-      setState('بيرفع الصور…','',true);
-      var idx=await getFile('index.html');
-      var html=idx.text;
-      ids.forEach(function(id){ html=setPhoto(html,id,photoChanges[id]) });
-      await putWithRetry('index.html',html,'تغيير صور الموقع من لوحة التحكم');
-      photoChanges={};
-      renderPhotos();
-    }
+    await putWithRetry('data.js',dataText,'تعديل الموديلات والأسعار والصور من لوحة التحكم');
+    // 3) بعد ما الصفحة والبيانات اتحدّثوا، امسح الصور القديمة اللي مبقاش ليها لازمة
+    for(var oi=0;oi<olds.length;oi++){ if(patched[olds[oi].pid]){ try{ await delFile(olds[oi].path) }catch(e){} } }
+    renderPhotos();
     markClean('الموقع هيتحدّث لوحده خلال دقيقة تقريبًا');
     showOk();
     toast('اتحفظ ✓ الموقع هيتحدّث خلال دقيقة تقريبًا','ok');
@@ -608,10 +609,22 @@ async function putWithRetry(path,text,msg){
     throw e;
   }
 }
-function setPhoto(html,id,dataUrl){
-  var re=new RegExp('(<img id="'+id+'"[^>]*?src=")[^"]*(")');
-  if(!re.test(html)) throw new Error('مش لاقي مكان الصورة ('+id+') في الصفحة');
-  return html.replace(re,function(m,a,b){return a+dataUrl+b});
+function patchImg(html,pid,src){
+  var re=new RegExp('(<img id="'+pid+'"[^>]*?src=")[^"]*(")');
+  if(!re.test(html)) return null;
+  return html.replace(re,function(m,a,b){return a+src+b});
+}
+async function putNew(path,b64,message){
+  var r=await api(path,{method:'PUT',body:JSON.stringify({message:message,content:b64,branch:BRANCH})});
+  if(!r.ok) throw ghErr(r,await r.text());
+  return await r.json();
+}
+async function delFile(path){
+  var r=await api(path+'?ref='+BRANCH+'&t='+Date.now());
+  if(!r.ok) return;
+  var j=await r.json();
+  if(!j.sha) return;
+  await api(path,{method:'DELETE',body:JSON.stringify({message:'مسح صورة قديمة: '+path,sha:j.sha,branch:BRANCH})});
 }
 function errMsg(e){
   if(e.status===401) return 'المفتاح مش مقبول أو انتهت صلاحيته. اضغط «المفتاح» واعمل واحد جديد.';
