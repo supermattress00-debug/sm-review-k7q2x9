@@ -58,7 +58,7 @@ $('#pk-go').onclick=function(){
 // model page
 function renderModel(i){var m=MODELS[i],v=$('#v-model');
  if(!m){v.innerHTML='<section class="sm-section sm-page"><h1>الموديل مش موجود</h1><p><a class="sm-btn sm-btn-main" href="#/">الرئيسية</a></p></section>';return}
- v.innerHTML='<section class="sm-section sm-page"><div class="ex-crumb"><a href="#/">الرئيسية</a> › <a data-go-models href="#/">الموديلات</a> › '+esc(m.n)+'</div><h1>'+esc(m.n)+'</h1><p class="sm-lead">'+esc(m.b)+' · '+esc(m.g)+'</p><div id="mc"></div><div class="sm-ph">مكان محجوز: صور الموديل والمواصفات والخامات هتتضاف بعد ما تتأكد.</div><div class="ex-acts"><a class="sm-btn sm-btn-ghost" href="#/quote">اطلب عرض سعر</a><a class="sm-btn sm-btn-ghost" href="#/pick">اختار مرتبتك</a></div></section>';
+ v.innerHTML='<section class="sm-section sm-page"><div class="ex-crumb"><a href="#/">الرئيسية</a> › <a data-go-models href="#/">الموديلات</a> › '+esc(m.n)+'</div><h1>'+esc(m.n)+'</h1><p class="sm-lead">'+esc(m.b)+' · '+esc(m.g)+'</p><div id="mc"></div><div class="ex-acts"><a class="sm-btn sm-btn-ghost" href="#/quote">اطلب عرض سعر</a><a class="sm-btn sm-btn-ghost" href="#/pick">اختار مرتبتك</a></div></section>';
  $('#mc',v).appendChild(card(m.l));
  $('[data-go-models]',v).onclick=function(e){e.preventDefault();go('home','models')};
  document.title=m.n+' | سوبر ماتريس';}
