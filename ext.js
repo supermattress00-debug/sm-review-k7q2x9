@@ -94,6 +94,7 @@ function wsUnlocked(){try{return localStorage.getItem(WS_KEY)==='1'}catch(e){ret
 function wsOpen(){
   var g=$('#wsGate'),b=$('#wsBody');
   if(!g||!b)return;
+  var tb=$('#wsTable');if(tb&&!tb.firstChild)tb.innerHTML=wsTable();
   g.style.display='none';b.style.display='block';
   var n=$('#wsNote');
   if(n)n.textContent=(window.SM_WHOLESALE&&window.SM_WHOLESALE.note)||('الأسعار بتتحدّث — كلمنا على '+PHONE);
@@ -114,7 +115,6 @@ view('wholesale','<h1>أسعار الجملة</h1>'
  +'</div>');
 (function(){
   var v=$('#v-wholesale'); if(!v)return;
-  var tableBox=$('#wsTable',v); if(tableBox)tableBox.innerHTML=wsTable();
   var go=$('#wsGo',v),inp=$('#wsCode',v),err=$('#wsErr',v);
   function check(){
     var want=(window.SM_WHOLESALE&&String(window.SM_WHOLESALE.code||''))||'';
