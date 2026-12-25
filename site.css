@@ -314,3 +314,4 @@ html[data-view="desktop"] .drawer-view{display:block}
 .sv-num span{display:block;font-size:13px;color:#8a7f74}
 .sv-num b{display:block;font-size:26px;letter-spacing:1px;color:#c25f00;margin-top:6px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr}
 .sv-msg{background:#faf7f2;border:1px solid #eadfd2;border-radius:12px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.9;margin:6px 0 12px;font-family:inherit;direction:rtl}
+@media (max-width:759px){#v-service .sv-msg,#v-service .sv-num{margin-inline-end:58px}}
