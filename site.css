@@ -307,3 +307,4 @@ html[data-view="desktop"] .drawer-view{display:block}
 .ws-table td.ws-name{text-align:start;background:#fffdfa}
 .ws-table tbody tr:hover td{background:#fffaf3}
 .ws-hint{margin:6px 0 0;color:#8a7f74}
+@media (max-width:759px){.ws-wrap{margin-inline-end:58px}}
