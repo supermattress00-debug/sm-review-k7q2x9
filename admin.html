@@ -56,6 +56,8 @@ h2.brand:first-child{margin-top:4px}
 .ph-t small{display:block;font-weight:600;color:var(--mut);font-size:11px;margin-top:2px}
 .ph img{display:block;width:100%;height:170px;object-fit:cover;border-radius:10px;background:#f2eee8}
 .ph .row{display:flex;gap:8px;margin-top:10px}
+.ph-sz{font-size:11px;color:var(--mut);margin-top:8px;line-height:1.6}
+.ph-sz b{color:#14532d}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ln);background:#fff7ec;color:var(--ot2);border-radius:10px;padding:10px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
 .btn.main{background:var(--ot);border-color:var(--ot);color:#fff}
 .btn.grey{background:#fff;color:var(--mut)}
@@ -119,7 +121,7 @@ h2.brand:first-child{margin-top:4px}
   </section>
 
   <section id="t-photos" hidden>
-    <p class="lead">غيّر صورة الموقع من موبايلك. الصورة بتتصغّر لوحدها عشان الموقع يفضل سريع.</p>
+    <p class="lead">غيّر صورة الموقع من موبايلك. أي صورة بتتصغّر لوحدها (أطول ضلع 1200 بكسل، JPEG) قبل ما تتحفظ، عشان الموقع يفضل سريع.</p>
     <div id="photos"></div>
   </section>
 
@@ -443,7 +445,8 @@ function renderPhotos(){
     out+='<div class="ph"><div class="ph-t">'+p.t+'<small>'+p.s+'</small></div>'+
       '<img id="pv-'+p.id+'" src="'+(photoChanges[p.id]||'')+'" alt="">'+
       '<div class="row"><label class="btn">غيّر الصورة<input type="file" accept="image/*" hidden data-ph="'+p.id+'"></label>'+
-      '<button class="btn grey" data-phreset="'+p.id+'">رجّع الأصلية</button></div></div>';
+      '<button class="btn grey" data-phreset="'+p.id+'">رجّع الأصلية</button></div>'+
+      '<div class="ph-sz" id="sz-'+p.id+'"></div></div>';
   });
   $('#photos').innerHTML=out;
   PHOTOS.forEach(function(p){
@@ -472,28 +475,54 @@ $('#photos').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0];
   if(!f) return;
   var id=e.target.dataset.ph;
-  shrink(f,function(dataUrl){
+  var sz=$('#sz-'+id);
+  if(sz) sz.textContent='بيجهّز الصورة…';
+  shrink(f,function(dataUrl,info){
     photoChanges[id]=dataUrl;
     $('#pv-'+id).src=dataUrl;
+    var line=$('#sz-'+id);
+    if(line) line.innerHTML='<b>جاهزة للحفظ ✓</b> · '+info.w+'×'+info.h+' بكسل · '+kb(info.bytes);
     markDirty();
-    toast('الصورة اتغيرت. اضغط احفظ ونشر.');
+    toast('الصورة اتصغّرت ('+kb(info.bytes)+'). اضغط احفظ ونشر.');
   });
 });
 $('#photos').addEventListener('click',function(e){
   var t=e.target.closest('button'); if(!t||!t.dataset.phreset) return;
   delete photoChanges[t.dataset.phreset];
   $('#pv-'+t.dataset.phreset).src=livePhoto(t.dataset.phreset);
+  var sz=$('#sz-'+t.dataset.phreset); if(sz) sz.textContent='';
   markDirty();
 });
+var IMG_MAX=1200, IMG_Q=0.8, IMG_CAP=300*1024;
+function dataBytes(dataUrl){
+  var i=dataUrl.indexOf(',');
+  if(i<0) return 0;
+  var b64=dataUrl.length-i-1, pad=(dataUrl.match(/=+$/)||[''])[0].length;
+  return Math.round(b64*3/4)-pad;
+}
+function kb(n){ return Math.round(n/1024)+' كيلوبايت' }
+function drawTo(img,w,h){
+  var c=document.createElement('canvas'); c.width=w; c.height=h;
+  var x=c.getContext('2d');
+  x.fillStyle='#fff'; x.fillRect(0,0,w,h);
+  x.drawImage(img,0,0,w,h);
+  return c;
+}
 function shrink(file,cb){
   var url=URL.createObjectURL(file), img=new Image();
   img.onload=function(){
-    var max=1500, w=img.width, h=img.height;
-    if(w>max||h>max){ var r=Math.min(max/w,max/h); w=Math.round(w*r); h=Math.round(h*r) }
-    var c=document.createElement('canvas'); c.width=w; c.height=h;
-    c.getContext('2d').drawImage(img,0,0,w,h);
+    var w=img.width, h=img.height;
+    if(!(w>0&&h>0)){ URL.revokeObjectURL(url); return toast('الصورة دي مش مقروءة','err') }
+    var r=Math.min(1,IMG_MAX/Math.max(w,h));
+    w=Math.max(1,Math.round(w*r)); h=Math.max(1,Math.round(h*r));
+    var c=drawTo(img,w,h), q=IMG_Q, out=c.toDataURL('image/jpeg',q), guard=0;
+    while(dataBytes(out)>IMG_CAP && guard<8){
+      guard++;
+      if(q>0.55){ q=Math.round((q-0.08)*100)/100; out=c.toDataURL('image/jpeg',q); }
+      else { w=Math.max(1,Math.round(w*0.82)); h=Math.max(1,Math.round(h*0.82)); c=drawTo(img,w,h); out=c.toDataURL('image/jpeg',q); }
+    }
     URL.revokeObjectURL(url);
-    cb(c.toDataURL('image/jpeg',0.82));
+    cb(out,{w:w,h:h,q:q,bytes:dataBytes(out)});
   };
   img.onerror=function(){ URL.revokeObjectURL(url); toast('مش قادر أقرأ الصورة دي','err') };
   img.src=url;
