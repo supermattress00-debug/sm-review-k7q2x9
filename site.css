@@ -294,3 +294,16 @@ button,input,select,textarea{font-family:inherit}
 .foot-view:hover{color:#ffc271}
 @media (min-width:760px){.drawer-view{display:none}}
 html[data-view="desktop"] .drawer-view{display:block}
+
+/* ---- أسعار الجملة ---- */
+.ws-gate{max-width:420px;border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;margin:14px 0}
+.ws-gate .sm-field{margin-bottom:10px}
+.ws-gate .sm-btn{width:100%}
+.ws-note{background:#fff4e3;border:1px solid #f0d6ad;color:#7a4a00;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;margin:10px 0 14px}
+.ws-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
+.ws-table{border-collapse:collapse;min-width:700px;width:100%;font-size:13.5px}
+.ws-table th,.ws-table td{border-bottom:1px solid #f0e7db;border-inline-start:1px solid #f7f0e7;padding:8px 10px;text-align:center;white-space:nowrap}
+.ws-table thead th{background:#fff6ea;color:#7a4a00;font-weight:800;position:sticky;top:0}
+.ws-table td.ws-name{text-align:start;background:#fffdfa}
+.ws-table tbody tr:hover td{background:#fffaf3}
+.ws-hint{margin:6px 0 0;color:#8a7f74}

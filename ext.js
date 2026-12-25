@@ -71,9 +71,66 @@ function renderModel(i){var m=MODELS[i],v=$('#v-model');
  document.title=m.n+' | سوبر ماتريس';}
 // links on catalog cards
 function addLinks(){['models','master'].forEach(function(id){var s=document.getElementById(id);if(!s)return;$$('.sm-card',s).forEach(function(c){var h=$('h3',c);if(!h||$('.sm-more',c))return;var idx=-1;MODELS.forEach(function(m,k){if(idx<0&&m.n===h.textContent.trim()&&((id==='models')===(m.b==='سوبر ماتريس')))idx=k});if(idx<0)return;var a=document.createElement('a');a.className='sm-more';a.href='#/model/'+idx;a.textContent='صفحة الموديل';h.insertAdjacentElement('afterend',a)})})}
+// ---- wholesale (أسعار الجملة) ----
+var WS_KEY='sm-ws';
+function wsPrices(){return (window.SM_WHOLESALE&&window.SM_WHOLESALE.prices)||{}}
+function wsRowPrice(name,h,w){
+  var arr=wsPrices()[name]||[];
+  for(var i=0;i<arr.length;i++){if(String(arr[i].h)===String(h)){var v=(arr[i].p||[])[SM_DATA.sizes.indexOf(w)];return (v&&+v>0)?+v:0}}
+  return 0;
+}
+function wsTable(){
+  var out='<div class="ws-wrap"><table class="ws-table"><thead><tr><th>الموديل</th><th>الارتفاع</th>'
+    +SM_DATA.sizes.map(function(w){return '<th>'+w+'</th>'}).join('')+'</tr></thead><tbody>';
+  MODELS.forEach(function(m){
+    m.l.variants.forEach(function(v,vi){
+      out+='<tr><td class="ws-name">'+(vi===0?'<b>'+esc(m.n)+'</b>':'')+'</td><td>'+v.h+' سم</td>'
+        +SM_DATA.sizes.map(function(w){var p=wsRowPrice(m.n,v.h,w);return '<td>'+(p?fmtn(p):'—')+'</td>'}).join('')+'</tr>';
+    });
+  });
+  return out+'</tbody></table></div>';
+}
+function wsUnlocked(){try{return localStorage.getItem(WS_KEY)==='1'}catch(e){return false}}
+function wsOpen(){
+  var g=$('#wsGate'),b=$('#wsBody');
+  if(!g||!b)return;
+  g.style.display='none';b.style.display='block';
+  var n=$('#wsNote');
+  if(n)n.textContent=(window.SM_WHOLESALE&&window.SM_WHOLESALE.note)||('الأسعار بتتحدّث — كلمنا على '+PHONE);
+}
+view('wholesale','<h1>أسعار الجملة</h1>'
+ +'<p class="sm-lead">قسم للتجار والموزعين وأصحاب المعارض. الأسعار هنا للجملة، وبتظهر بعد ما تدخل كود التاجر.</p>'
+ +'<div class="ws-gate" id="wsGate">'
+ +'<label class="sm-field"><span>كود التاجر</span><input type="text" id="wsCode" autocomplete="off" autocapitalize="characters" placeholder="اكتب الكود اللي وصلك مننا"></label>'
+ +'<button type="button" class="sm-btn sm-btn-main" id="wsGo">اعرض الأسعار</button>'
+ +'<div class="ex-err" id="wsErr">الكود مش صح. لو محتاج الكود كلمنا على <bdi>'+PHONE+'</bdi>.</div>'
+ +'</div>'
+ +'<div class="ws-body" id="wsBody" style="display:none">'
+ +'<p class="ws-note" id="wsNote"></p>'
+ +'<div id="wsTable"></div>'
+ +'<p class="ex-small ws-hint">اسحب الجدول يمين وشمال عشان تشوف باقي المقاسات.</p>'
+ +'<div class="ex-acts">'+waBtn('أهلا، عايز أستفسر عن أسعار الجملة','كلمنا على واتساب')+'<a class="sm-btn sm-btn-ghost" href="tel:'+PHONE+'">اتصل</a></div>'
+ +'<p class="ex-small">الأسعار دي للتجار والموزعين، وبتتحدّث باستمرار. أكد السعر النهائي مع قسم المبيعات قبل الطلب.</p>'
+ +'</div>');
+(function(){
+  var v=$('#v-wholesale'); if(!v)return;
+  var tableBox=$('#wsTable',v); if(tableBox)tableBox.innerHTML=wsTable();
+  var go=$('#wsGo',v),inp=$('#wsCode',v),err=$('#wsErr',v);
+  function check(){
+    var want=(window.SM_WHOLESALE&&String(window.SM_WHOLESALE.code||''))||'';
+    if(inp.value.trim().toLowerCase()===want.trim().toLowerCase()){
+      try{localStorage.setItem(WS_KEY,'1')}catch(e){}
+      err.style.display='none';wsOpen();
+    }else{err.style.display='block'}
+  }
+  if(go)go.onclick=check;
+  if(inp)inp.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();check()}};
+  if(wsUnlocked())wsOpen();
+})();
+
 // routing
-var VIEWS=['home','about','dealers','warranty','contact','privacy','guarantee','returns','quote','pick','model'];
-var TITLES={home:'سوبر ماتريس | شركة مراتب في القليوبية',about:'من نحن | سوبر ماتريس',dealers:'للتجار والموزعين | سوبر ماتريس',warranty:'تفعيل الضمان | سوبر ماتريس',contact:'اتصل بنا | سوبر ماتريس',privacy:'سياسة الخصوصية | سوبر ماتريس',guarantee:'الضمان وخدمة ما بعد البيع | سوبر ماتريس',returns:'الاستبدال والاسترجاع | سوبر ماتريس',quote:'اطلب عرض سعر | سوبر ماتريس',pick:'اختار مرتبتك | سوبر ماتريس'};
+var VIEWS=['home','about','dealers','warranty','contact','privacy','guarantee','returns','quote','pick','model','wholesale'];
+var TITLES={home:'سوبر ماتريس | شركة مراتب في القليوبية',about:'من نحن | سوبر ماتريس',dealers:'للتجار والموزعين | سوبر ماتريس',warranty:'تفعيل الضمان | سوبر ماتريس',contact:'اتصل بنا | سوبر ماتريس',privacy:'سياسة الخصوصية | سوبر ماتريس',guarantee:'الضمان وخدمة ما بعد البيع | سوبر ماتريس',returns:'الاستبدال والاسترجاع | سوبر ماتريس',wholesale:'أسعار الجملة | سوبر ماتريس',quote:'اطلب عرض سعر | سوبر ماتريس',pick:'اختار مرتبتك | سوبر ماتريس'};
 function show(v){$$('.sm-page-view').forEach(function(e){e.classList.toggle('on',e.id==='v-'+v)});if(TITLES[v])document.title=TITLES[v]}
 function hashFor(v){return v==='home'?'#/':'#/'+v}
 window.go=function(v,sc){show(v);var h=hashFor(v);if(location.hash!==h&&!(v==='home'&&(location.hash===''||location.hash==='#')))history.pushState(null,'',h);if(sc){var t=document.getElementById(sc);t&&t.scrollIntoView()}else window.scrollTo(0,0)};
