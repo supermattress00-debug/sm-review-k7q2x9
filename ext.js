@@ -1,5 +1,7 @@
 (function(){
-var WA='201020983644',PHONE='01020983644';
+var CFG=window.SM_CONFIG||{};
+var WA=CFG.wa||'201020983644',PHONE=CFG.tel||'01020983644';
+var SWA=(CFG.service&&CFG.service.wa)||WA,STEL=(CFG.service&&CFG.service.tel)||PHONE;
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var main=$('main');
 // ---- model list (same data as catalog) ----
@@ -23,7 +25,7 @@ view('contact','<h1>اتصل بنا</h1><p class="sm-lead">كلمنا على و�
 // privacy
 view('privacy','<h1>سياسة الخصوصية</h1><div class="sm-note">دي سياسة الخصوصية بتاعة سوبر ماتريس نفسها، وبتوصف اللي الموقع بيعمله فعلاً.</div><p class="sm-lead">الموقع مش بيعمل حسابات، ومش بيحفظ بياناتك عنده.</p><ul class="ex-list"><li><b>نماذج الموقع</b> (طلب عرض سعر، تسجيل التجار، تفعيل الضمان) مش بتحفظ أي حاجة على الموقع. النموذج بيجهّز رسالة فيها اللي كتبته، وبيفتح واتساب، وإنت اللي بتبعتها بنفسك.</li><li><b>صورة الفاتورة</b> في تفعيل الضمان بتتبعت في محادثة واتساب نفسها، مش بتترفع على الموقع.</li><li>مفيش حساب عميل ولا تسجيل دخول على الموقع.</li><li>مفيش أدوات تحليلات ولا تتبع ولا إعلانات على الموقع.</li><li>الموقع مش بيحط كوكيز خاصة بيه.</li><li>خط الكتابة (Cairo) بيتحمّل من Google Fonts، والطلب ده بيروح لسيرفرات جوجل.</li><li>الموقع ينفع يتثبت على الموبايل كتطبيق. وبعد أول زيارة المتصفح بيحفظ نسخة من صفحات الموقع على جهازك عشان يفتح من غير نت، ودي حاجة على جهازك إنت مش على الموقع.</li></ul><div class="sm-card"><div class="sm-row"><div><b>سؤال عن بياناتك</b><span>كلمنا على <bdi>'+PHONE+'</bdi></span></div><a class="sm-btn sm-btn-ghost" href="tel:+2'+PHONE+'">اتصل</a></div></div><div class="ex-acts">'+waBtn('أهلا، عندي سؤال عن الخصوصية وبياناتي','اسأل على واتساب')+'</div>');
 // guarantee
-view('guarantee','<h1>ضمان سوبر ماتريس</h1><ul class="ex-list"><li>10 سنين على السوست (الشاسية) ضد عيوب الصناعة.</li><li>5 سنين على الحشو الداخلي ضد عيوب الصناعة.</li><li>سنة واحدة على القماش ضد عيوب الصناعة.</li><li>الضمان بيبدأ من تاريخ الاستلام أو تاريخ الفاتورة، الأحدث فيهم.</li><li>الضمان ساري بأصل الفاتورة وتفعيل الضمان من الكود اللي على ليبل المرتبة.</li><li>الضمان بيغطي عيوب الصناعة بس، ومش بيغطي الاستهلاك العادي ولا سوء الاستخدام.</li></ul><div class="ex-acts"><a class="sm-btn sm-btn-main" href="#/warranty">تفعيل الضمان</a>'+waBtn('أهلا، عندي استفسار عن الضمان','اسأل عن الضمان على واتساب')+'</div><p class="ex-small">ولو المرتبة فيها عيب صناعة، بنستبدلها في حدود الضمان ومن غير خصم — التفاصيل في <a href="#/returns" style="color:#c25f00;font-weight:700;text-decoration:underline;white-space:nowrap">صفحة الاستبدال والاسترجاع</a>.</p>');
+view('guarantee','<h1>ضمان سوبر ماتريس</h1><ul class="ex-list"><li>10 سنين على السوست (الشاسية) ضد عيوب الصناعة.</li><li>5 سنين على الحشو الداخلي ضد عيوب الصناعة.</li><li>سنة واحدة على القماش ضد عيوب الصناعة.</li><li>الضمان بيبدأ من تاريخ الاستلام أو تاريخ الفاتورة، الأحدث فيهم.</li><li>الضمان ساري بأصل الفاتورة وتفعيل الضمان من الكود اللي على ليبل المرتبة.</li><li>الضمان بيغطي عيوب الصناعة بس، ومش بيغطي الاستهلاك العادي ولا سوء الاستخدام.</li></ul><div class="ex-acts"><a class="sm-btn sm-btn-main" href="#/warranty">تفعيل الضمان</a><a class="sm-btn sm-btn-ghost" href="#/service">خدمة ما بعد البيع</a>'+waBtn('أهلا، عندي استفسار عن الضمان','اسأل عن الضمان على واتساب')+'</div><p class="ex-small">ولو المرتبة فيها عيب صناعة، بنستبدلها في حدود الضمان ومن غير خصم — التفاصيل في <a href="#/returns" style="color:#c25f00;font-weight:700;text-decoration:underline;white-space:nowrap">صفحة الاستبدال والاسترجاع</a>.</p>');
 // returns
 view('returns','<h1>الاستبدال والاسترجاع</h1>'
 +'<p>الاسترجاع بالفلوس متاح في أول ٣٠ يوم من يوم الاستلام بس. بعد الـ٣٠ يوم مفيش استرجاع بالفلوس.</p>'
@@ -128,9 +130,79 @@ view('wholesale','<h1>أسعار الجملة</h1>'
   if(wsUnlocked())wsOpen();
 })();
 
+// after-sales service
+view('service','<h1>خدمة ما بعد البيع</h1>'
+ +'<p class="sm-lead">لو عندك طلب ضمان أو صيانة أو شكوى، اكتب البيانات هنا. هنطلعلك رقم طلب، وهتفتح واتساب برسالة جاهزة فيها كل التفاصيل — إنت اللي بتبعتها.</p>'
+ +'<div class="sm-form" id="svForm">'
+ +'<label class="sm-field"><span>نوع الطلب</span><select id="sv-type"><option>ضمان</option><option>صيانة</option><option>شكوى</option></select></label>'
+ +'<label class="sm-field"><span>الاسم</span><input type="text" id="sv-name" autocomplete="name"></label>'
+ +'<label class="sm-field"><span>رقم الموبايل</span><input type="tel" id="sv-phone" placeholder="01xxxxxxxxx" autocomplete="tel" inputmode="tel"></label>'
+ +'<label class="sm-field"><span>الموديل أو رقم الفاتورة</span><input type="text" id="sv-model" placeholder="مثال: جولد 160×195 أو رقم الفاتورة"></label>'
+ +'<label class="sm-field"><span>تاريخ الشراء</span><input type="date" id="sv-date"></label>'
+ +'<label class="sm-field"><span>وصف المشكلة</span><textarea id="sv-desc" rows="4" placeholder="اكتب المشكلة بالتفصيل"></textarea></label>'
+ +'<div class="ex-err" id="svErr">اكتب الاسم ورقم الموبايل ووصف المشكلة.</div>'
+ +'<button type="button" class="sm-btn sm-btn-main" id="svGo">ابعت الطلب</button>'
+ +'<p class="ex-small">الصور تتبعت على نفس رقم الواتساب بعد ما تفتح المحادثة. مفيش بيانات بتتحفظ على الموقع.</p>'
+ +'</div>'
+ +'<div class="sv-out" id="svOut" style="display:none">'
+ +'<div class="sv-num"><span>رقم طلبك</span><b id="svNo"></b></div>'
+ +'<p class="ex-small">احتفظ بالرقم ده، واذكره لو كلمتنا عن نفس الطلب.</p>'
+ +'<h3>رسالة الواتساب الجاهزة</h3>'
+ +'<pre class="sv-msg" id="svMsg"></pre>'
+ +'<div class="ex-acts"><a class="sm-btn sm-btn-main" id="svWa" href="#" target="_blank" rel="noopener">افتح واتساب بالرسالة</a><button type="button" class="sm-btn sm-btn-ghost" id="svNew">طلب جديد</button></div>'
+ +'<p class="ex-small">الصور تبعتها على نفس رقم الواتساب.</p>'
+ +'</div>');
+(function(){
+  var v=$('#v-service'); if(!v)return;
+  var form=$('#svForm',v),out=$('#svOut',v),no=$('#svNo',v),msg=$('#svMsg',v),wa=$('#svWa',v),err=$('#svErr',v);
+  function two(n){return (n<10?'0':'')+n}
+  function reqNo(){
+    var d=new Date();
+    var ymd=String(d.getFullYear()).slice(2)+two(d.getMonth()+1)+two(d.getDate());
+    var r=('0000'+Math.floor(Math.random()*10000)).slice(-4);
+    return 'SM-'+ymd+'-'+r;
+  }
+  function val(id){var el=document.getElementById(id);return el?String(el.value||'').trim():''}
+  function build(){
+    var t=val('sv-type'),nm=val('sv-name'),ph=val('sv-phone'),md=val('sv-model'),dt=val('sv-date'),ds=val('sv-desc');
+    if(!nm||!ph||!ds){if(err)err.style.display='block';return null}
+    if(err)err.style.display='none';
+    var num=reqNo();
+    var lines=['طلب خدمة ما بعد البيع - سوبر ماتريس','رقم الطلب: '+num,'النوع: '+t,'الاسم: '+nm,'الموبايل: '+ph];
+    if(md)lines.push('الموديل / رقم الفاتورة: '+md);
+    if(dt){var a=dt.split('-');if(a.length===3)lines.push('تاريخ الشراء: '+a[2]+'/'+a[1]+'/'+a[0])}
+    lines.push('وصف المشكلة: '+ds);
+    return {num:num,text:lines.join('\n')};
+  }
+  function openWa(text){
+    var url='https://wa.me/'+SWA+'?text='+encodeURIComponent(text);
+    if(wa)wa.href=url;
+    window.open(url,'_blank');
+  }
+  var go=$('#svGo',v);
+  if(go)go.onclick=function(){
+    var r=build(); if(!r)return;
+    if(no)no.textContent=r.num;
+    if(msg)msg.textContent=r.text;
+    if(form)form.style.display='none';
+    if(out)out.style.display='block';
+    window.scrollTo(0,0);
+    openWa(r.text);
+  };
+  var nw=$('#svNew',v);
+  if(nw)nw.onclick=function(){
+    ['sv-name','sv-phone','sv-model','sv-date','sv-desc'].forEach(function(id){var el=document.getElementById(id);if(el)el.value=''});
+    var t=document.getElementById('sv-type'); if(t)t.value='ضمان';
+    if(err)err.style.display='none';
+    if(out)out.style.display='none';
+    if(form)form.style.display='block';
+    window.scrollTo(0,0);
+  };
+})();
+
 // routing
-var VIEWS=['home','about','dealers','warranty','contact','privacy','guarantee','returns','quote','pick','model','wholesale'];
-var TITLES={home:'سوبر ماتريس | شركة مراتب في القليوبية',about:'من نحن | سوبر ماتريس',dealers:'للتجار والموزعين | سوبر ماتريس',warranty:'تفعيل الضمان | سوبر ماتريس',contact:'اتصل بنا | سوبر ماتريس',privacy:'سياسة الخصوصية | سوبر ماتريس',guarantee:'الضمان وخدمة ما بعد البيع | سوبر ماتريس',returns:'الاستبدال والاسترجاع | سوبر ماتريس',wholesale:'أسعار الجملة | سوبر ماتريس',quote:'اطلب عرض سعر | سوبر ماتريس',pick:'اختار مرتبتك | سوبر ماتريس'};
+var VIEWS=['home','about','dealers','warranty','contact','privacy','guarantee','returns','quote','pick','model','wholesale','service'];
+var TITLES={home:'سوبر ماتريس | شركة مراتب في القليوبية',about:'من نحن | سوبر ماتريس',dealers:'للتجار والموزعين | سوبر ماتريس',warranty:'تفعيل الضمان | سوبر ماتريس',contact:'اتصل بنا | سوبر ماتريس',privacy:'سياسة الخصوصية | سوبر ماتريس',guarantee:'الضمان وخدمة ما بعد البيع | سوبر ماتريس',returns:'الاستبدال والاسترجاع | سوبر ماتريس',wholesale:'أسعار الجملة | سوبر ماتريس',service:'خدمة ما بعد البيع | سوبر ماتريس',quote:'اطلب عرض سعر | سوبر ماتريس',pick:'اختار مرتبتك | سوبر ماتريس'};
 function show(v){$$('.sm-page-view').forEach(function(e){e.classList.toggle('on',e.id==='v-'+v)});if(TITLES[v])document.title=TITLES[v]}
 function hashFor(v){return v==='home'?'#/':'#/'+v}
 window.go=function(v,sc){show(v);var h=hashFor(v);if(location.hash!==h&&!(v==='home'&&(location.hash===''||location.hash==='#')))history.pushState(null,'',h);if(sc){var t=document.getElementById(sc);t&&t.scrollIntoView()}else window.scrollTo(0,0)};
@@ -138,8 +210,9 @@ function route(){var h=location.hash.replace(/^#\/?/,''),m=h.match(/^model\/(\d+
  if(m){renderModel(+m[1]);show('model');if(MODELS[+m[1]])document.title=MODELS[+m[1]].n+' | سوبر ماتريس';window.scrollTo(0,0);return}
  if(VIEWS.indexOf(h)>-1&&h!=='model'){show(h)}else{show('home')}window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
+try{$$('a[href*="wa.me/"]').forEach(function(a){a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+WA)})}catch(e){}
 // menu + footer links
-var extra=[['اختار مرتبتك','pick'],['اطلب عرض سعر','quote'],['الضمان وخدمة ما بعد البيع','guarantee'],['الاستبدال والاسترجاع','returns'],['اتصل بنا','contact'],['سياسة الخصوصية','privacy']];
+var extra=[['خدمة ما بعد البيع','service'],['اختار مرتبتك','pick'],['اطلب عرض سعر','quote'],['الضمان وخدمة ما بعد البيع','guarantee'],['الاستبدال والاسترجاع','returns'],['اتصل بنا','contact'],['سياسة الخصوصية','privacy']];
 var hp=$('.hm-p');if(hp)extra.forEach(function(x){var a=document.createElement('a');a.textContent=x[0];a.href='#/'+x[1];a.onclick=function(){$('.hm-o').classList.remove('on')};hp.appendChild(a)});
 /* الفوتر بقى بأعمدة في index.html، مفيش روابط زيادة */
 // home entry points
