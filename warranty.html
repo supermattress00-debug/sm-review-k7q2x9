@@ -208,9 +208,10 @@ footer .trade{display:block;margin-top:4px;font-size:13px}
   </footer>
 </div>
 
+<script src="config.js"></script>
 <script>
 (function(){
-  var WA='201020983644';
+  var WA=(window.SM_CONFIG&&window.SM_CONFIG.wa)||'201020983644';
   var $=function(s){return document.querySelector(s)};
   var form=$('#wform'), err=$('#err'), done=$('#done'), card=$('#formCard'), again=$('#waAgain'), copyBtn=$('#copyMsg');
   var lastMsg='';

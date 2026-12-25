@@ -25,7 +25,7 @@ view('contact','<h1>اتصل بنا</h1><p class="sm-lead">كلمنا على و�
 // privacy
 view('privacy','<h1>سياسة الخصوصية</h1><div class="sm-note">دي سياسة الخصوصية بتاعة سوبر ماتريس نفسها، وبتوصف اللي الموقع بيعمله فعلاً.</div><p class="sm-lead">الموقع مش بيعمل حسابات، ومش بيحفظ بياناتك عنده.</p><ul class="ex-list"><li><b>نماذج الموقع</b> (طلب عرض سعر، تسجيل التجار، تفعيل الضمان) مش بتحفظ أي حاجة على الموقع. النموذج بيجهّز رسالة فيها اللي كتبته، وبيفتح واتساب، وإنت اللي بتبعتها بنفسك.</li><li><b>صورة الفاتورة</b> في تفعيل الضمان بتتبعت في محادثة واتساب نفسها، مش بتترفع على الموقع.</li><li>مفيش حساب عميل ولا تسجيل دخول على الموقع.</li><li>مفيش أدوات تحليلات ولا تتبع ولا إعلانات على الموقع.</li><li>الموقع مش بيحط كوكيز خاصة بيه.</li><li>خط الكتابة (Cairo) بيتحمّل من Google Fonts، والطلب ده بيروح لسيرفرات جوجل.</li><li>الموقع ينفع يتثبت على الموبايل كتطبيق. وبعد أول زيارة المتصفح بيحفظ نسخة من صفحات الموقع على جهازك عشان يفتح من غير نت، ودي حاجة على جهازك إنت مش على الموقع.</li></ul><div class="sm-card"><div class="sm-row"><div><b>سؤال عن بياناتك</b><span>كلمنا على <bdi>'+PHONE+'</bdi></span></div><a class="sm-btn sm-btn-ghost" href="tel:+2'+PHONE+'">اتصل</a></div></div><div class="ex-acts">'+waBtn('أهلا، عندي سؤال عن الخصوصية وبياناتي','اسأل على واتساب')+'</div>');
 // guarantee
-view('guarantee','<h1>ضمان سوبر ماتريس</h1><ul class="ex-list"><li>10 سنين على السوست (الشاسية) ضد عيوب الصناعة.</li><li>5 سنين على الحشو الداخلي ضد عيوب الصناعة.</li><li>سنة واحدة على القماش ضد عيوب الصناعة.</li><li>الضمان بيبدأ من تاريخ الاستلام أو تاريخ الفاتورة، الأحدث فيهم.</li><li>الضمان ساري بأصل الفاتورة وتفعيل الضمان من الكود اللي على ليبل المرتبة.</li><li>الضمان بيغطي عيوب الصناعة بس، ومش بيغطي الاستهلاك العادي ولا سوء الاستخدام.</li></ul><div class="ex-acts"><a class="sm-btn sm-btn-main" href="#/warranty">تفعيل الضمان</a><a class="sm-btn sm-btn-ghost" href="#/service">خدمة ما بعد البيع</a>'+waBtn('أهلا، عندي استفسار عن الضمان','اسأل عن الضمان على واتساب')+'</div><p class="ex-small">ولو المرتبة فيها عيب صناعة، بنستبدلها في حدود الضمان ومن غير خصم — التفاصيل في <a href="#/returns" style="color:#c25f00;font-weight:700;text-decoration:underline;white-space:nowrap">صفحة الاستبدال والاسترجاع</a>.</p>');
+view('guarantee','<h1>ضمان سوبر ماتريس</h1><ul class="ex-list"><li>10 سنين على السوست (الشاسية) ضد عيوب الصناعة.</li><li>5 سنين على الحشو الداخلي ضد عيوب الصناعة.</li><li>سنة واحدة على القماش ضد عيوب الصناعة.</li><li>الضمان بيبدأ من تاريخ الاستلام أو تاريخ الفاتورة، الأحدث فيهم.</li><li>الضمان ساري بأصل الفاتورة وتفعيل الضمان من الكود اللي على ليبل المرتبة.</li><li>الضمان بيغطي عيوب الصناعة بس، ومش بيغطي الاستهلاك العادي ولا سوء الاستخدام.</li></ul><div class="ex-acts"><a class="sm-btn sm-btn-main" href="warranty.html">تفعيل الضمان</a><a class="sm-btn sm-btn-ghost" href="#/service">خدمة ما بعد البيع</a>'+waBtn('أهلا، عندي استفسار عن الضمان','اسأل عن الضمان على واتساب')+'</div><p class="ex-small">ولو المرتبة فيها عيب صناعة، بنستبدلها في حدود الضمان ومن غير خصم — التفاصيل في <a href="#/returns" style="color:#c25f00;font-weight:700;text-decoration:underline;white-space:nowrap">صفحة الاستبدال والاسترجاع</a>.</p>');
 // returns
 view('returns','<h1>الاستبدال والاسترجاع</h1>'
 +'<p>الاسترجاع بالفلوس متاح في أول ٣٠ يوم من يوم الاستلام بس. بعد الـ٣٠ يوم مفيش استرجاع بالفلوس.</p>'
@@ -132,9 +132,10 @@ view('wholesale','<h1>أسعار الجملة</h1>'
 
 // after-sales service
 view('service','<h1>خدمة ما بعد البيع</h1>'
- +'<p class="sm-lead">لو عندك طلب ضمان أو صيانة أو شكوى، اكتب البيانات هنا. هنطلعلك رقم طلب، وهتفتح واتساب برسالة جاهزة فيها كل التفاصيل — إنت اللي بتبعتها.</p>'
+ +'<p class="sm-lead">لو عندك طلب صيانة أو شكوى أو متابعة طلب ضمان، اكتب البيانات هنا. هنطلعلك رقم طلب، وهتفتح واتساب برسالة جاهزة فيها كل التفاصيل — إنت اللي بتبعتها.</p>'
+ +'<p class="ex-small sv-note">تفعيل الضمان نفسه بيتم من <a href="warranty.html" style="color:#c25f00;font-weight:700;text-decoration:underline">صفحة تفعيل الضمان</a> — الصفحة دي للطلبات اللي بعد الشراء.</p>'
  +'<div class="sm-form" id="svForm">'
- +'<label class="sm-field"><span>نوع الطلب</span><select id="sv-type"><option>ضمان</option><option>صيانة</option><option>شكوى</option></select></label>'
+ +'<label class="sm-field"><span>نوع الطلب</span><select id="sv-type"><option>صيانة</option><option>شكوى</option><option>متابعة طلب ضمان</option></select></label>'
  +'<label class="sm-field"><span>الاسم</span><input type="text" id="sv-name" autocomplete="name"></label>'
  +'<label class="sm-field"><span>رقم الموبايل</span><input type="tel" id="sv-phone" placeholder="01xxxxxxxxx" autocomplete="tel" inputmode="tel"></label>'
  +'<label class="sm-field"><span>الموديل أو رقم الفاتورة</span><input type="text" id="sv-model" placeholder="مثال: جولد 160×195 أو رقم الفاتورة"></label>'
@@ -192,7 +193,7 @@ view('service','<h1>خدمة ما بعد البيع</h1>'
   var nw=$('#svNew',v);
   if(nw)nw.onclick=function(){
     ['sv-name','sv-phone','sv-model','sv-date','sv-desc'].forEach(function(id){var el=document.getElementById(id);if(el)el.value=''});
-    var t=document.getElementById('sv-type'); if(t)t.value='ضمان';
+    var t=document.getElementById('sv-type'); if(t)t.value='صيانة';
     if(err)err.style.display='none';
     if(out)out.style.display='none';
     if(form)form.style.display='block';
