@@ -101,7 +101,7 @@
         +'<div class="sm-terms">'
         +'<div class="sm-term"><b>الشحن</b><span>شحن مجاني من خلال شركة شحن</span></div>'
         +'<div class="sm-term"><b>الضمان</b><span>ضمان 10 سنين سوست · 5 حشو · سنة قماش، وتسجله أونلاين</span></div>'
-        +'</div><div class="sm-trial">عيب صناعة؟ بنستبدلها في حدود الضمان — واسترجاع بالفلوس أو استبدال موديل ومقاس في أول ٣٠ يوم.</div>';
+        +'</div><div class="sm-trial">عيب صناعة؟ بنستبدلها في حدود الضمان — واسترجاع بالفلوس في أول ٣٠ يوم، واستبدال موديل أو مقاس بخصم ٢٥٪ من تمن القديمة.</div>';
       el.innerHTML=h;
       ['h','w','l'].forEach(function(k){
         Array.prototype.forEach.call(el.querySelectorAll('[data-'+k+']'),function(b){
