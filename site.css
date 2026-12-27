@@ -316,3 +316,111 @@ html[data-view="desktop"] .drawer-view{display:block}
 .sv-msg{background:#faf7f2;border:1px solid #eadfd2;border-radius:12px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.9;margin:6px 0 12px;font-family:inherit;direction:rtl}
 @media (max-width:759px){#v-service .sv-msg,#v-service .sv-num{margin-inline-end:58px}}
 .sv-note{margin:-2px 0 14px;line-height:1.9}
+
+/* ---- مقارنة المراتب ---- */
+.cmp-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:1px dashed #e6d3bb;border-radius:14px;background:#fffdfa}
+.cmp-head p{margin:0;font-size:13px;color:var(--mut);flex:1 1 170px;line-height:1.65}
+.cmp-open{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--o);background:var(--o);color:#17130e;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;flex:none}
+.cmp-open span{background:rgba(23,19,14,.16);border-radius:999px;padding:1px 8px;font-size:12px;min-width:34px;text-align:center}
+.cmp-open:hover{background:var(--o2)}
+
+.cmp-add{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:34px;padding:0 6px;margin:3px 0 5px;border-radius:10px;border:1.5px dashed #e6d3bb;background:#fff;color:var(--ot);font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;transition:background .18s,border-color .18s}
+.cmp-add:hover{border-color:var(--o);background:#fffaf3}
+.cmp-add.on{background:#fff1dd;border:1.5px solid var(--o);color:#8a4d09}
+.cmp-add svg{flex:none}
+.cmp-add.on .cmp-ic-plus{display:none}
+.cmp-add:not(.on) .cmp-ic-check{display:none}
+.cmp-add-page{max-width:320px;min-height:42px;font-size:13.5px;margin:0 0 12px;border-radius:12px}
+
+.cmp-tray{position:fixed;z-index:65;inset-inline:12px;bottom:calc(66px + env(safe-area-inset-bottom));display:none;justify-content:center;pointer-events:none}
+.cmp-tray.on{display:flex}
+.cmp-tray-in{pointer-events:auto;width:100%;max-width:520px;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--o);border-radius:16px;box-shadow:0 10px 26px rgba(26,19,14,.2);padding:8px 10px}
+.cmp-tray-t{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp-tray-t b{color:var(--ot)}
+.cmp-go{min-height:40px;padding:0 16px;border-radius:12px;border:0;background:var(--o);color:#17130e;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;flex:none}
+.cmp-go[disabled]{background:#f2e6d6;color:#a2907c;cursor:default}
+.cmp-clear{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--mut);font-size:19px;line-height:1;cursor:pointer;flex:none;font-family:inherit}
+.cmp-shake{animation:cmpShake .35s}
+@keyframes cmpShake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+body.cmp-on .float{bottom:158px}
+@media (min-width:760px){.cmp-tray{bottom:20px}body.cmp-on .float{bottom:20px}}
+@media (prefers-reduced-motion:reduce){.cmp-shake{animation:none}}
+
+.cmp-sheet{position:fixed;inset:0;z-index:95;background:#fff;display:none;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.cmp-sheet.on{display:flex}
+.cmp-sheet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:#fff;flex:none}
+.cmp-sheet-top b{display:block;font-size:17px;line-height:1.3;color:var(--ink)}
+.cmp-sheet-top span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.cmp-x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ot);font-size:24px;line-height:1;cursor:pointer;flex:none;font-family:inherit}
+.cmp-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:26px}
+.cmp-t{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;color:var(--ink)}
+.cmp-t th,.cmp-t td{border-bottom:1px solid #f0e7db;padding:9px 8px;text-align:center;vertical-align:top}
+.cmp-t thead th{position:sticky;top:0;background:#fff;z-index:2;box-shadow:0 1px 0 #eee3d6;padding:10px 8px 8px}
+.cmp-ph{padding:0 4px;position:relative;max-width:198px;margin:0 auto}
+.cmp-t .cmp-corner{inset-inline-start:0;z-index:4;background:#fff;border-inline-end:1px solid #f0e7db;min-width:96px;width:96px}
+.cmp-t .cmp-corner span{font-size:11.5px;font-weight:800;color:var(--mut)}
+.cmp-lbl{position:sticky;inset-inline-start:0;z-index:3;background:#fffdfa;text-align:start;font-size:12px;font-weight:800;color:var(--ot);min-width:96px;width:96px;white-space:nowrap;border-inline-end:1px solid #f0e7db}
+.cmp-th{position:relative;min-width:145px;font-weight:400}
+.cmp-ph img{width:100%;max-width:150px;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin:0 auto 6px}
+.cmp-name{display:block;font-size:14px;line-height:1.35;font-weight:800}
+.cmp-grp{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.cmp-del{position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--mut);font-size:15px;line-height:1;cursor:pointer;z-index:1;font-family:inherit}
+.cmp-del:hover{border-color:var(--o);color:var(--ot)}
+.cmp-t td strong{display:block;font-size:16px;color:var(--ot);line-height:1.3}
+.cmp-t td small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.cmp-sizes{font-size:12px;line-height:1.75;color:var(--ink)}
+.cmp-w{font-size:12px;line-height:1.7}
+.cmp-dash{color:#c3b8a9;font-weight:800}
+.cmp-ord{display:flex;align-items:center;justify-content:center;min-height:40px;max-width:210px;margin:0 auto;border-radius:11px;background:var(--green);color:#fff;font-weight:800;font-size:13px;padding:0 6px}
+.cmp-sheet-foot{flex:none;padding:9px 14px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg2);color:var(--mut);font-size:11.5px;line-height:1.75;text-align:center}
+.cmp-sheet-foot[hidden]{display:none}
+.cmp-empty{padding:44px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cmp-empty svg{color:var(--o)}
+.cmp-empty b{font-size:18px}
+.cmp-empty p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.8;max-width:34ch}
+html.cmp-lock,html.cmp-lock body{overflow:hidden}
+.cmp-top-in{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:900px;margin:0 auto}
+@media (min-width:760px){.cmp-t{max-width:900px;margin:0 auto}.cmp-ph img{max-width:190px}.cmp-sheet-foot{font-size:12px}}
+
+/* ---- مقارنة المراتب: الزرار العائم + الخطوات ---- */
+.fl-cmp{background:#fff;border:2px solid var(--o);color:var(--ot);padding:0;width:48px;height:48px;border-radius:50%;font-family:inherit;cursor:pointer}
+.fl-cmp svg{width:21px;height:21px;flex:none}
+.fl-cmp:hover{background:#fff6ec}
+body.cmp-on .float{bottom:132px}
+
+.cmp-step{padding:2px 14px 4px}
+.cmp-step h3{margin:8px 0 4px;font-size:16px;line-height:1.4;color:var(--ink)}
+.cmp-step p{margin:0 0 10px;font-size:12.5px;color:var(--mut);line-height:1.7}
+.cmp-sizes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:6px}
+.cmp-sz{min-height:50px;border-radius:12px;border:1.5px solid #e6d3bb;background:#fff;font-family:inherit;font-size:15px;font-weight:800;color:var(--ink);cursor:pointer}
+.cmp-sz:hover{border-color:var(--o);background:#fffaf3}
+.cmp-sz.on{background:var(--o);border-color:var(--o);color:#17130e}
+.cmp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fffdfa;position:sticky;top:0;z-index:5}
+.cmp-bar b{font-size:13.5px;color:var(--ink)}
+.cmp-change{border:0;background:none;color:var(--ot);font-family:inherit;font-size:12.5px;font-weight:800;text-decoration:underline;cursor:pointer;padding:6px 2px}
+.cmp-picks{display:grid;gap:8px;padding:12px 14px}
+.cmp-pick{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:1.5px solid #e6d3bb;background:#fff;border-radius:12px;padding:9px 12px;font-family:inherit;cursor:pointer;min-height:56px}
+.cmp-pick:hover{border-color:var(--o);background:#fffaf3}
+.cmp-pick.on{border-color:var(--o);background:#fff6ec}
+.cmp-box{width:22px;height:22px;border-radius:6px;border:1.5px solid #d9cdbd;display:flex;align-items:center;justify-content:center;color:#17130e;flex:none}
+.cmp-pick.on .cmp-box{background:var(--o);border-color:var(--o)}
+.cmp-pick-t{flex:1;min-width:0}
+.cmp-pick-t b{display:block;font-size:14px;line-height:1.35;color:var(--ink)}
+.cmp-pick-t small{display:block;color:var(--mut);font-size:11.5px;margin-top:1px}
+.cmp-pick-p{font-weight:800;color:var(--ot);font-size:13px;white-space:nowrap;flex:none}
+.cmp-pick-foot{padding:4px 14px 16px}
+.cmp-pick-foot button{width:100%;min-height:48px;border-radius:12px;border:0;background:var(--o);color:#17130e;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.cmp-pick-foot button[disabled]{background:#f2e6d6;color:#a2907c;cursor:default}
+.cmp-lens{margin:14px 14px 0;font-size:12px;color:var(--mut);line-height:1.75;text-align:center}
+.cmp-sheet-foot.cmp-foot-btn{padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.cmp-sheet-foot.cmp-foot-btn button{display:block;width:100%;max-width:420px;margin:0 auto;min-height:48px;border-radius:12px;border:0;background:var(--o);color:#17130e;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.cmp-sheet-foot.cmp-foot-btn button[disabled]{background:#f2e6d6;color:#a2907c;cursor:default}
+
+/* تنبيه مرة واحدة أول زيارة */
+.cmp-hint-b{position:fixed;z-index:66;max-width:180px;background:#17130e;color:#fff;font-size:11.5px;font-weight:700;line-height:1.5;padding:7px 11px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.22);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;pointer-events:none}
+.cmp-hint-b.on{opacity:1;transform:none}
+.cmp-hint-b::after{content:"";position:absolute;inset-inline-end:-5px;top:50%;margin-top:-5px;width:10px;height:10px;background:#17130e;transform:rotate(45deg)}
+
+/* رابط المقاس والطول تحت الكارت: أهدى من البرتقالي */
+.card .card-link,.card .sm-more{color:var(--mut)!important;font-weight:700;font-size:10.5px;text-decoration:underline}
+.card .card-link:hover,.card .sm-more:hover{color:var(--ot)!important}
