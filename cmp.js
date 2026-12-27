@@ -1,6 +1,7 @@
 /* ============================================================
-   مقارنة المراتب — تختار 2 أو 3 موديلات وتشوفهم جنب بعض
-   كل البيانات من data.js. أي مواصفة مش موجودة في البيانات بتطلع «—»
+   مقارنة المراتب — مقاس أولاً، بعدها اختيار 2 أو 3 موديلات،
+   وبعدها جدول بسعر المقاس المختار.
+   كل البيانات من data.js. أي مواصفة مش موجودة بتطلع «—»
    ومفيش أي مواصفة بتتكتب من غير مصدر.
    ============================================================ */
 (function(){
@@ -8,7 +9,7 @@
   if(!D||!D.groups)return;
   var SIZES=(D.sizes||[]).slice();
   var LENS=[190,195,200];
-  var MAX=3, KEY='sm-cmp';
+  var MAX=3, KEY='sm-cmp', KEYW='sm-cmp-w';
   var WA=(window.SM_CONFIG&&window.SM_CONFIG.wa)||(window.SM_SETTINGS&&window.SM_SETTINGS.wa)||'201020983644';
 
   /* ---------- الموديلات بنفس ترتيب الكروت ---------- */
@@ -34,17 +35,6 @@
 
   /* ---------- أدوات ---------- */
   function heights(m){var a=[];(m.line.variants||[]).forEach(function(v){if(a.indexOf(v.h)<0)a.push(v.h)});a.sort(function(x,y){return x-y});return a}
-  function range(m){
-    var lo=null,hi=null;
-    (m.line.variants||[]).forEach(function(v){
-      (v.p||[]).forEach(function(p){
-        if(typeof p!=='number')return;
-        if(lo===null||p<lo)lo=p;
-        if(hi===null||p>hi)hi=p;
-      });
-    });
-    return {lo:lo,hi:hi};
-  }
   function priceAt(m,w){
     var i=SIZES.indexOf(w);if(i<0)return null;
     var b=null;
@@ -54,30 +44,36 @@
   function fmt(n){return Number(n).toLocaleString('en-US')}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function num(n){return '<bdi>'+n+'</bdi>'}
-  function curW(){return typeof window.SM_getWidth==='function'?window.SM_getWidth():null}
   function waLink(name,w){
     var t=w?('أهلا، عايز أعرف سعر مرتبة '+name+' مقاس '+w+' سم'):('أهلا، عايز أسأل على مرتبة '+name+' من سوبر ماتريس');
     return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
   }
   var DASH='<span class="cmp-dash" title="المواصفة دي مش متوفرة عندنا للموديل ده">—</span>';
 
-  /* ---------- الاختيار ---------- */
-  var SEL=[];
+  /* ---------- الحالة ---------- */
+  var SEL=[], W=null, STEP='size';
   try{
     var raw=JSON.parse(localStorage.getItem(KEY)||'[]');
     if(raw&&raw.length)raw.forEach(function(n){if(byName(n)&&SEL.indexOf(n)<0&&SEL.length<MAX)SEL.push(n)});
+    var w=parseInt(localStorage.getItem(KEYW)||'',10);
+    if(SIZES.indexOf(w)>-1)W=w;
   }catch(e){}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(SEL))}catch(e){}}
+  function save(){
+    try{
+      localStorage.setItem(KEY,JSON.stringify(SEL));
+      if(W)localStorage.setItem(KEYW,String(W));else localStorage.removeItem(KEYW);
+    }catch(e){}
+  }
   function has(n){return SEL.indexOf(n)>-1}
 
-  /* ---------- أزرار «أضف للمقارنة» على الكروت ---------- */
+  /* ---------- أزرار «أضف للمقارنة» ---------- */
   var IC_PLUS='<svg class="cmp-ic-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   var IC_OK='<svg class="cmp-ic-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>';
 
   function label(b,on){
     var name=b.dataset.m||'';
     var st=on?'1':'0';
-    if(b.dataset.on===st)return; /* مفيش تغيير: مانلمسش الـDOM تاني */
+    if(b.dataset.on===st)return;
     b.dataset.on=st;
     b.innerHTML=on?(IC_OK+'<span>متحدد للمقارنة</span>'):(IC_PLUS+'<span>أضف للمقارنة</span>');
     b.classList.toggle('on',on);
@@ -108,7 +104,6 @@
     if(added)syncBtns();
     return added;
   }
-  /* زرار على صفحة الموديل نفسها */
   function hookModelPage(){
     var v=document.getElementById('v-model');
     if(!v)return;
@@ -136,36 +131,34 @@
     +'<button type="button" class="cmp-clear" id="cmpClear" aria-label="امسح المقارنة">×</button>'
     +'</div>';
   document.body.appendChild(tray);
-
   var trayT=document.getElementById('cmpTrayT'),trayGo=document.getElementById('cmpGo');
+
   function setText(el,txt){if(el&&el.textContent!==txt)el.textContent=txt}
   function setHtml(el,html){if(el&&el.innerHTML!==html)el.innerHTML=html}
   function paintTray(){
     var n=SEL.length;
-    setText(document.getElementById('cmpN'),n+'/'+MAX);
     document.body.classList.toggle('cmp-on',n>0);
     tray.classList.toggle('on',n>0);
     if(!n)return;
-    var names=SEL.join('، ');
-    setHtml(trayT,'<b>'+num(n)+'</b> من '+num(MAX)+' · '+esc(names));
+    setHtml(trayT,'مقارنة <b>'+num(n)+'</b> من '+num(MAX)+(W?' · عرض '+num(W):''));
     trayGo.disabled=n<2;
     trayGo.setAttribute('aria-disabled',n<2?'true':'false');
-  }
-  function toggle(name){
-    var i=SEL.indexOf(name);
-    if(i>-1)SEL.splice(i,1);
-    else{
-      if(SEL.length>=MAX){nudge();return}
-      SEL.push(name);
-    }
-    save();syncBtns();
-    if(sheet.classList.contains('on'))paintSheet();
   }
   function nudge(){
     var old=trayT.innerHTML;
     trayT.innerHTML='<b>'+num(MAX)+'</b> مراتب كفاية للمقارنة. شيل واحدة الأول.';
     tray.classList.add('cmp-shake');
     setTimeout(function(){trayT.innerHTML=old;tray.classList.remove('cmp-shake')},2200);
+  }
+  function toggle(name){
+    var i=SEL.indexOf(name);
+    if(i>-1)SEL.splice(i,1);
+    else{
+      if(SEL.length>=MAX){nudge();return false}
+      SEL.push(name);
+    }
+    save();syncBtns();
+    return true;
   }
 
   /* ---------- ورقة المقارنة ---------- */
@@ -176,30 +169,56 @@
   sheet.setAttribute('aria-modal','true');
   sheet.setAttribute('aria-labelledby','cmpTitle');
   sheet.innerHTML='<div class="cmp-sheet-top"><div class="cmp-top-in">'
-    +'<div><b id="cmpTitle">مقارنة المراتب</b><span id="cmpSub">مرتبتين أو 3 جنب بعض، بكل المواصفات اللي عندنا</span></div>'
+    +'<div><b id="cmpTitle">مقارنة المراتب</b><span id="cmpSub"></span></div>'
     +'<button type="button" class="cmp-x" id="cmpClose" aria-label="اقفل المقارنة">×</button>'
     +'</div></div><div class="cmp-scroll" id="cmpScroll"></div><div class="cmp-sheet-foot" id="cmpFoot" hidden></div>';
   document.body.appendChild(sheet);
-  var scroller=document.getElementById('cmpScroll');
+  var scroller=document.getElementById('cmpScroll'),subEl=document.getElementById('cmpSub'),foot=document.getElementById('cmpFoot');
 
+  function backBtn(){return '<button type="button" class="cmp-change" data-step="size">تغيير المقاس</button>'}
+
+  /* ---- خطوة 1: المقاس ---- */
+  function paintSize(){
+    var h='<div class="cmp-step"><h3>اختار المقاس اللي عايز تقارن عليه</h3>'
+      +'<p>السعر بيتغيّر بالعرض. اختار العرض الأول، وبعدها اختار المراتب.</p>'
+      +'<div class="cmp-sizes-grid">';
+    SIZES.forEach(function(z){
+      h+='<button type="button" class="cmp-sz'+(W===z?' on':'')+'" data-w="'+z+'">'+num(z)+' سم</button>';
+    });
+    h+='</div></div>';
+    return h;
+  }
+
+  /* ---- خطوة 2: اختيار الموديلات ---- */
+  function paintModels(){
+    var h='<div class="cmp-bar"><b>المقاس: عرض '+num(W)+' سم</b>'+backBtn()+'</div>';
+    h+='<div class="cmp-step"><h3>اختار مرتبتين أو 3</h3><p>السعر اللي جنب كل موديل على عرض '+num(W)+' سم.</p></div>';
+    h+='<div class="cmp-picks">';
+    CAT.forEach(function(m){
+      var on=has(m.name),p=priceAt(m,W);
+      h+='<button type="button" class="cmp-pick'+(on?' on':'')+'" data-pick="'+esc(m.name)+'" aria-pressed="'+(on?'true':'false')+'">'
+        +'<span class="cmp-box">'+(on?'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg>':'')+'</span>'
+        +'<span class="cmp-pick-t"><b>'+esc(m.name)+'</b><small>'+esc(m.group)+'</small></span>'
+        +'<span class="cmp-pick-p">'+(p===null?DASH:num(fmt(p))+' جنيه')+'</span>'
+        +'</button>';
+    });
+    h+='</div>';
+    return h;
+  }
+
+  /* ---- خطوة 3: الجدول ---- */
   var ROWS=[
     ['نوع السوست',function(m){return esc(m.group)}],
     ['الارتفاع',function(m){var h=heights(m);return h.length?num(h.join('، '))+' سم':DASH}],
-    ['العرض (سم)',function(m){return '<span class="cmp-sizes">'+SIZES.map(function(z){return num(z)}).join('، ')+' سم</span>'}],
-    ['الطول (سم)',function(m){return '<span class="cmp-sizes">'+LENS.map(function(z){return num(z)}).join('، ')+' سم</span>'}],
     ['الطبقات والخامات',function(m){var s=SPEC[m.name]||{};return s.layers?esc(s.layers):DASH}],
     ['الصلابة',function(m){var s=SPEC[m.name]||{};return s.firm?esc(s.firm):DASH}],
     ['الأنسب لمين',function(m){var s=SPEC[m.name]||{};return s.best?esc(s.best):DASH}],
     ['السعر',function(m){
-      var w=curW(),p=w?priceAt(m,w):null,r=range(m);
-      if(w&&p!==null)return '<strong>'+num(fmt(p))+'</strong><small>جنيه · عرض '+num(w)+' سم</small>';
-      if(r.lo===null)return DASH;
-      if(r.lo===r.hi)return '<strong>'+num(fmt(r.lo))+'</strong><small>جنيه</small>';
-      return '<strong>من '+num(fmt(r.lo))+'</strong><small>لحد '+num(fmt(r.hi))+' جنيه</small>';
+      var p=priceAt(m,W);
+      return p===null?DASH:('<strong>'+num(fmt(p))+'</strong><small>جنيه · عرض '+num(W)+' سم</small>');
     }],
     ['الضمان',function(m){return '<span class="cmp-w">10 سنين سوست<br>5 حشو · سنة قماش</span>'}]
   ];
-
   function tableHtml(ms){
     var n=ms.length,minw=96+145*n,h='';
     h+='<table class="cmp-t" style="min-width:'+minw+'px"><thead><tr>';
@@ -220,50 +239,46 @@
     });
     h+='<tr><th scope="row" class="cmp-lbl">الطلب</th>';
     ms.forEach(function(m){
-      h+='<td><a class="cmp-ord" target="_blank" rel="noopener" href="'+waLink(m.name,curW())+'">اطلب واتساب</a></td>';
+      h+='<td><a class="cmp-ord" target="_blank" rel="noopener" href="'+waLink(m.name,W)+'">اطلب واتساب</a></td>';
     });
     h+='</tr></tbody></table>';
     return h;
   }
   function anyDash(ms){
-    return ms.some(function(m){
-      var s=SPEC[m.name]||{};
-      return !s.layers||!s.firm||!s.best;
-    });
+    return ms.some(function(m){var s=SPEC[m.name]||{};return !s.layers||!s.firm||!s.best});
   }
-  function emptyHtml(){
-    var n=SEL.length,one=n?byName(SEL[0]):null;
-    return '<div class="cmp-empty">'
-      +'<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>'
-      +'<b>'+(one?'محتاج مرتبة تانية':'لسه مختارتش مرتبة')+'</b>'
-      +'<p>'+(one
-          ?('اختارت «'+esc(one.name)+'». علّم على مرتبة تانية من الكروت، وهتظهر هنا جنبها على طول.')
-          :'علّم على مرتبتين أو 3 من كروت الموديلات، وبعدها اضغط «قارن» وهتشوفهم في جدول واحد.')+'</p>'
-      +'<button type="button" class="sm-btn sm-btn-main" id="cmpEmptyGo">'+(one?'زوّد مرتبة تانية':'شوف الموديلات')+'</button>'
-      +'</div>';
-  }
-  function paintSheet(){
+  function paintTable(){
     var ms=SEL.map(byName).filter(Boolean);
-    var foot=document.getElementById('cmpFoot'),sub=document.getElementById('cmpSub');
-    if(ms.length<2){
-      scroller.innerHTML=emptyHtml();
-      foot.hidden=true;
-      if(sub)sub.textContent='مرتبتين أو 3 جنب بعض، بكل المواصفات اللي عندنا';
-      return;
-    }
-    scroller.innerHTML=tableHtml(ms);
-    if(sub)sub.textContent=ms.length>2
-      ?('3 مراتب · اسحب الجدول يمين وشمال عشان تشوفهم كلهم')
-      :('مرتبتين جنب بعض، بكل المواصفات اللي عندنا');
-    if(anyDash(ms)){
+    var h='<div class="cmp-bar"><b>مقارنة على عرض '+num(W)+' سم</b>'+backBtn()+'</div>';
+    h+=tableHtml(ms);
+    h+='<p class="cmp-lens">كل الموديلات بتتعمل بأطوال '+LENS.join(' و')+' سم، والسعر ما بيتغيّرش بالطول.</p>';
+    return h;
+  }
+
+  function paint(){
+    var ms=SEL.map(byName).filter(Boolean);
+    if(STEP==='size'||!W)STEP='size';
+    else if(STEP!=='table'&&STEP!=='models')STEP='models';
+    if(STEP==='table'&&ms.length<2)STEP='models';
+
+    if(STEP==='size'){scroller.innerHTML=paintSize();setText(subEl,'خطوة 1 من 3 · المقاس');}
+    else if(STEP==='models'){scroller.innerHTML=paintModels();setText(subEl,'خطوة 2 من 3 · اختار المراتب');}
+    else {scroller.innerHTML=paintTable();setText(subEl,'خطوة 3 من 3 · المقارنة');}
+
+    if(STEP==='models'){
+      foot.className='cmp-sheet-foot cmp-foot-btn';
+      foot.innerHTML='<button type="button" id="cmpGo2"'+(SEL.length<2?' disabled aria-disabled="true"':'')+'>'
+        +'قارن '+(SEL.length?('('+num(SEL.length)+' من '+num(MAX)+')'):'')+'</button>';
+      foot.hidden=false;
+    }else if(STEP==='table'&&anyDash(ms)){
+      foot.className='cmp-sheet-foot';
       foot.innerHTML='علامة «—» معناها إن المواصفة دي لسه مش متوفرة عندنا للموديل ده. بنعرض البيانات اللي عندنا بس، ولو محتاج تفاصيل أكتر اسألنا على واتساب.';
       foot.hidden=false;
-    }else{
-      foot.hidden=true;foot.innerHTML='';
-    }
+    }else{foot.hidden=true;foot.innerHTML=''}
   }
   function open(){
-    paintSheet();
+    STEP=(W&&SEL.length>=2)?'table':(W?'models':'size');
+    paint();
     sheet.classList.add('on');
     sheet.setAttribute('aria-hidden','false');
     document.documentElement.classList.add('cmp-lock');
@@ -282,10 +297,25 @@
   document.addEventListener('click',function(e){
     var t=e.target;
     if(!t||!t.closest)return;
+
     var add=t.closest('.cmp-add');
-    if(add){e.preventDefault();toggle(add.dataset.m);return}
+    if(add){
+      e.preventDefault();
+      var name=add.dataset.m;
+      var changed=toggle(name);
+      if(changed&&!W){STEP='size';open();}
+      else if(sheet.classList.contains('on'))paint();
+      return;
+    }
+    var sz=t.closest('.cmp-sz');
+    if(sz){e.preventDefault();W=+sz.dataset.w;save();STEP='models';paint();paintTray();return}
+    var pick=t.closest('.cmp-pick');
+    if(pick){e.preventDefault();toggle(pick.dataset.pick);paint();return}
     var del=t.closest('.cmp-del');
-    if(del){e.preventDefault();toggle(del.dataset.del);return}
+    if(del){e.preventDefault();toggle(del.dataset.del);paint();return}
+    var stepBtn=t.closest('[data-step]');
+    if(stepBtn){e.preventDefault();STEP=stepBtn.dataset.step;paint();return}
+    if(t.closest('#cmpGo2')){e.preventDefault();if(SEL.length>=2){STEP='table';paint()}return}
     if(t.closest('#cmpClose')){e.preventDefault();close();return}
     if(t.closest('#cmpEmptyGo')){
       e.preventDefault();close();
@@ -293,20 +323,33 @@
       else{var mm=document.getElementById('models');if(mm)mm.scrollIntoView()}
       return;
     }
-    if(t.closest('#cmpGo')){e.preventDefault();if(SEL.length>=2)open();return}
-    if(t.closest('#cmpClear')){e.preventDefault();SEL=[];save();syncBtns();if(sheet.classList.contains('on'))paintSheet();return}
+    if(t.closest('#cmpGo')){e.preventDefault();open();return}
+    if(t.closest('#cmpClear')){e.preventDefault();SEL=[];save();syncBtns();if(sheet.classList.contains('on'))paint();return}
     if(t.closest('.cmp-open')){e.preventDefault();open();return}
-    if(t===sheet){close()}
+    if(t===sheet)close();
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet.classList.contains('on'))close()});
 
   /* ---------- التشغيل ---------- */
+  function firstHint(){
+    var f=document.querySelector('.fl-cmp');
+    if(!f)return;
+    try{if(localStorage.getItem('sm-cmp-hint')==='1')return}catch(e){return}
+    try{localStorage.setItem('sm-cmp-hint','1')}catch(e){}
+    var d=document.createElement('div');
+    d.className='cmp-hint-b';
+    d.textContent='مقارنة المراتب';
+    document.body.appendChild(d);
+    var r=f.getBoundingClientRect();
+    d.style.top=Math.round(r.top+r.height/2-14)+'px';
+    d.style.left=Math.round(r.right+10)+'px';
+    if(window.requestAnimationFrame)requestAnimationFrame(function(){d.classList.add('on')});else d.classList.add('on');
+    setTimeout(function(){d.classList.remove('on');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},400)},5200);
+  }
   function boot(){
-    hookCards();hookModelPage();
+    hookCards();hookModelPage();firstHint();
     if('MutationObserver' in window){
-      var mo=new MutationObserver(function(){
-        hookCards();hookModelPage();
-      });
+      var mo=new MutationObserver(function(){hookCards();hookModelPage()});
       mo.observe(document.body,{childList:true,subtree:true});
     }
     paintTray();
