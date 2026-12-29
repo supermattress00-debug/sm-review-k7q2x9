@@ -60,6 +60,10 @@ form{display:grid;gap:14px;margin-top:14px}
 footer{border-top:1px solid var(--line);margin-top:26px;padding:18px 16px 26px;text-align:center;color:var(--mut);font-size:13.5px}
 footer b{color:var(--ink)}
 footer .trade{display:block;margin-top:4px;font-size:13px}
+.shop{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid #f0d3a8;border-radius:12px;padding:10px 14px;font-size:15px}
+.shop .lbl{font-weight:700;color:var(--ot);white-space:nowrap}
+.shop .nm{font-weight:800;color:var(--ink)}
+.shop[hidden]{display:none}
 @media (max-width:360px){.row2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -87,6 +91,10 @@ footer .trade{display:block;margin-top:4px;font-size:13px}
     <h2>بيانات طلب التفعيل</h2>
     <p class="sub">الحقول اللي عليها * مطلوبة.</p>
     <form id="wform" novalidate>
+      <div class="shop" id="shopRow" hidden>
+        <span class="lbl">المحل:</span>
+        <span class="nm" id="shopName"></span>
+      </div>
       <div class="f">
         <label for="name">الاسم بالكامل *</label>
         <input id="name" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك زي ما هو على الفاتورة" required>
@@ -208,12 +216,28 @@ footer .trade{display:block;margin-top:4px;font-size:13px}
 </div>
 
 <script src="config.js"></script>
+<script src="dealers.js"></script>
 <script>
 (function(){
   var WA=(window.SM_CONFIG&&window.SM_CONFIG.wa)||'201020983644';
   var $=function(s){return document.querySelector(s)};
   var form=$('#wform'), err=$('#err'), done=$('#done'), card=$('#formCard'), again=$('#waAgain'), copyBtn=$('#copyMsg');
   var lastMsg='';
+
+  // كود التاجر من الرابط (?d=CODE) — لو مش موجود أو مش معروف، الصفحة بتشتغل عادي
+  var DEALER=null;
+  (function(){
+    try{
+      var code=(new URLSearchParams(location.search).get('d')||'').trim().toUpperCase();
+      if(!code) return;
+      var map=window.SM_DEALERS||{};
+      var name=map[code];
+      if(!name) return;
+      DEALER={code:code,name:name};
+      var row=document.getElementById('shopRow'), nm=document.getElementById('shopName');
+      if(row&&nm){nm.textContent=name;row.hidden=false}
+    }catch(e){}
+  })();
 
   // latest allowed purchase date = today
   var today=new Date();
@@ -238,6 +262,7 @@ footer .trade{display:block;margin-top:4px;font-size:13px}
     lines.push('المقاس: عرض '+val('w')+' سم × طول '+val('l')+' سم');
     lines.push('تاريخ الشراء: '+fmtDate(val('date')));
     lines.push('التاجر/الفرع: '+val('dealer'));
+    if(DEALER){ lines.push('المحل (كود التاجر): '+DEALER.name+' — '+DEALER.code); }
     if(val('invoice')) lines.push('رقم الفاتورة: '+val('invoice'));
     var ph=document.getElementById('photo');
     if(ph && ph.files && ph.files.length){ lines.push('(صورة الفاتورة: هبعتها في نفس المحادثة)'); }
@@ -292,7 +317,7 @@ footer .trade{display:block;margin-top:4px;font-size:13px}
   });
 
   // expose for testing
-  window.__smWarranty={buildMessage:buildMessage,waUrl:waUrl,fmtDate:fmtDate,getLastMsg:function(){return lastMsg}};
+  window.__smWarranty={buildMessage:buildMessage,waUrl:waUrl,fmtDate:fmtDate,getLastMsg:function(){return lastMsg},dealer:function(){return DEALER}};
 })();
 </script>
 </body>
