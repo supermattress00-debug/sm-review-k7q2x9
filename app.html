@@ -215,7 +215,7 @@ ol.list b{font-weight:800}
         </ol>
       </div>
 
-      <p class="note"><b>التطبيق مش من متجر التطبيقات.</b> بيتثبت من المتصفح على طول، من غير تحميل ومن غير تسجيل، وبياخد مساحة صغيرة جدًا.</p>
+      <p class="note" id="noteInstall"><b>التطبيق مش من متجر التطبيقات.</b> بيتثبت من المتصفح على طول، من غير تحميل ومن غير تسجيل، وبياخد مساحة صغيرة جدًا.</p>
     </div>
 
     <div id="view-done" hidden>
@@ -265,6 +265,7 @@ ol.list b{font-weight:800}
   var sAndroid = document.getElementById('stepsAndroid');
   var sIOS = document.getElementById('stepsIOS');
   var sDesktop = document.getElementById('stepsDesktop');
+  var noteInstall = document.getElementById('noteInstall');
 
   var deferred = null;
   var stepsOpen = false;
@@ -288,6 +289,8 @@ ol.list b{font-weight:800}
     viewDone.hidden = !installed;
     viewInstall.hidden = installed;
     viewInApp.hidden = installed || !inApp;
+
+    noteInstall.hidden = inApp;
 
     if (installed || inApp){
       installBtn.hidden = true;
