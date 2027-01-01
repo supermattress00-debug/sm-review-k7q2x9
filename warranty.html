@@ -231,11 +231,11 @@ footer .trade{display:block;margin-top:4px;font-size:13px}
       var code=(new URLSearchParams(location.search).get('d')||'').trim().toUpperCase();
       if(!code) return;
       var map=window.SM_DEALERS||{};
-      var name=map[code];
-      if(!name) return;
+      if(!(code in map)) return;
+      var name=String(map[code]||'').trim();
       DEALER={code:code,name:name};
       var row=document.getElementById('shopRow'), nm=document.getElementById('shopName');
-      if(row&&nm){nm.textContent=name;row.hidden=false}
+      if(name&&row&&nm){nm.textContent=name;row.hidden=false}
     }catch(e){}
   })();
 
@@ -262,7 +262,7 @@ footer .trade{display:block;margin-top:4px;font-size:13px}
     lines.push('المقاس: عرض '+val('w')+' سم × طول '+val('l')+' سم');
     lines.push('تاريخ الشراء: '+fmtDate(val('date')));
     lines.push('التاجر/الفرع: '+val('dealer'));
-    if(DEALER){ lines.push('المحل (كود التاجر): '+DEALER.name+' — '+DEALER.code); }
+    if(DEALER){ lines.push(DEALER.name ? ('المحل (كود التاجر): '+DEALER.name+' — '+DEALER.code) : ('كود التاجر: '+DEALER.code)); }
     if(val('invoice')) lines.push('رقم الفاتورة: '+val('invoice'));
     var ph=document.getElementById('photo');
     if(ph && ph.files && ph.files.length){ lines.push('(صورة الفاتورة: هبعتها في نفس المحادثة)'); }
